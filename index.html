@@ -967,7 +967,7 @@ function staticBox(hx, hy, hz, x, y, z) {
   world.addBody(b);
   return b;
 }
-staticBox(7.4, 0.1, 4.4, 3.0, -0.1, 4.4);              // under the house
+staticBox(7.42, 0.5, 4.425, 3.0, -0.5, 4.365);         // the house stands on solid ground: floor on top, no gap below to crawl into
 staticBox(9.9, 0.1, 6.5, 2.7, YARD - 0.1, -6.5);       // the backyard
 staticBox(1.4, 0.1, 4.25, -5.8, YARD - 0.1, 4.25);     // the side yard west of the playroom and office
 staticBox(4.545, 0.3, 1.725, 4.545, -0.3, -1.725);     // the elevated deck
@@ -1230,6 +1230,15 @@ wallSeg(true, ROOMS.play[3], ROOMS.play[0], ROOMS.play[1], [], true, UPSTAIRS_CE
 wallSeg(true, DOORS.hallOffice.wallZ, ROOMS.office[0], ROOMS.office[1], [DOORS.hallOffice.gap], true, UPSTAIRS_CEILING);
 wallSeg(false, DOORS.hallPowder.wallX, ROOMS.hall[2], ROOMS.hall[3], [DOORS.hallPowder.gap], true, UPSTAIRS_CEILING);
 wallSeg(true, ROOMS.office[3], ROOMS.office[0], ROOMS.office[1], [], true, UPSTAIRS_CEILING);
+
+// the outside walls carry on down to the yard, which is lower than the floor. The big box in the engine section makes it solid.
+{
+  const [x0, x1, z0, z1] = [ROOMS.play[0], ROOMS.main[1], ROOMS.main[2], ROOMS.main[3]], h = 0.25 - YARD, y = -h / 2;
+  const base = (a, b, z) => wallPiece((a + b) / 2, y, z, b - a, h, 0.12, wallMat);
+  base(x0 - 0.06, DOORS.deckSlide.gap[0], z0); base(DOORS.deckSlide.gap[1], x1 + 0.06, z0);   // the deck covers the door gap
+  base(x0 - 0.06, x1 + 0.06, z1);
+  for (const x of [x0, x1]) wallPiece(x, y, (z0 + z1) / 2, 0.12, h, z1 - z0 - 0.12, wallMat);
+}
 
 const camFadeMeshes = [];
 function tagCamFade(mesh) {
