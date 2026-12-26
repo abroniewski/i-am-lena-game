@@ -6,7 +6,7 @@ Source: ~16 min call with Clara & Oskar, plus Adam’s planning notes (10 Nov). 
 
 ---
 
-## Status snapshot (12 Nov 2026)
+## Status snapshot (26 Dec 2026)
 
 | Phase | Status | Summary |
 |-------|--------|---------|
@@ -14,12 +14,12 @@ Source: ~16 min call with Clara & Oskar, plus Adam’s planning notes (10 Nov). 
 | **1** Camera | **Done** | Occlusion fade, tight-space pull-in, wall-based orbit (not room AABB lock) |
 | **2** Uncle Adam | **Done** | Whole-house patrol, cook/water/putter, broom cleanup + restore |
 | **3** Hearts / food / gated shop | **Done** | Hearts on catch, lettuce heals, squash shell meter, strawberry/apple boosts, mission-gated shop |
-| **4** Cats / tree / Strawberry tortoise | **Not started** | — |
-| **5** New spaces | **Partial** | Draw.io ground+upstairs+basement pages; upstairs **built but locked**; no unlock, attic, or upstairs missions |
-| **6** Dig caves | **Not started** | — |
-| **7** Vehicles / moonshots | **Not started** | — |
+| **4** Cats / tree / Strawberry tortoise | **Done** | Tony and Joey, tree house with rope ladder, Strawberry is the heart of the story |
+| **5** New spaces | **Partial** | Upstairs open with missions; clubhouse under the garden. Not built: attic, basement, front yard, shed interior |
+| **6** Dig caves | **Partial** | One dig mission leads to one cave (the clubhouse) to decorate. Not built: more caves, spawn picker |
+| **7** Vehicles / moonshots | **Partial** | RC car with battery and a jump over Uncle Adam. Not built: drone, boat, Lego building |
 
-**Best next slices:** unlock upstairs + supporting missions (finish P5-1), or Phase 4 cats / tree.
+**Best next slices:** basement (the kids' next area), or more dig caves with a spawn picker.
 
 **Kids’ area priority (map work):** upstairs → basement → front yard → shed → under the house (as a hidden clubhouse). Attic via laundry called out with upstairs.
 

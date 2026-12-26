@@ -2,15 +2,31 @@
 
 A tortoise chaos game for Adam's niece and nephew. Three.js and cannon-es, no build step, runs in Safari on an iPad.
 
-You are Lina, a tortoise loose in a cartoon house: open kitchen, dining and living room, a playroom with her tortoise home, a hall, an office and a powder room, plus the garden. Upstairs and the basement are locked for now.
+You are Lina, a very small tortoise in a very big cartoon house. Her best friend Strawberry has gone missing, and Uncle Adam is acting funny.
 
-- Left thumb: walk. Right side: JUMP, GRAB/THROW and SHELL (tuck in and roll like a bowling ball for 3 seconds). Drag the world to look around.
-- Knock over side tables. Smash glass vases and mugs, flop a lamp, pop a toy, or crack the TV — each breaks differently — then bonk Uncle Adam (cartoon slapstick: he spins into the air and lands dizzy).
-- Uncle Adam wanders around calmly. Bonk him and he turns red and chases Lina for 25 seconds. If he catches Lina out of her shell, she is carried back to the start. In shell mode he cannot touch her.
-- Hop up the wooden steps (JUMP) to the rafters. Pick up small things with GRAB and THROW them. The garden is through the east door: lettuce, a T-rex and a droid.
-- Coin shop (Shop button): shell colours (brown by default) and shell patterns. Coins and unlocks are saved on this device.
-- 19 missions (Missions button), three open at a time, finishing one opens the next, inspired by I Am Cat: vases, disco radio, rafters, pick and throw, bonking Uncle Adam, lettuce feast, Oskar's Pizza (six ingredients, then bake), domino books, balloons, dino friend, paintings, droid bump, tables, fridge top, bug hunt, hiding in the box, dropping things on Uncle Adam.
-- View button (or V): third person, first person, from above, from the side, from the front.
+## The story
+
+Five chapters, each with a new place, new missions, a short opening and ending, and a hat to win. Three missions are open at a time. When all but one are done, the chapter's big finale opens.
+
+1. **Where is Strawberry?** Living room and playroom.
+2. **Something Smells Yummy.** Kitchen and office, and Oskar's Pizza.
+3. **The Garden Gang.** Tony and Joey the cats, the pond, the trampoline, a dino dig and the tree house.
+4. **Up the Big Stairs.** Upstairs opens.
+5. **The Secret Under the Garden.** Digging, an RC car, and what everyone was hiding.
+
+After the story: a clubhouse to decorate, 30 hidden golden stars, Chaos Rush score runs with medals, and a trophy shelf.
+
+## How to play
+
+- Left thumb: walk (the stick appears where you touch). Right side: JUMP, GRAB/THROW and SHELL. Drag the world to look around. Keyboard: WASD or arrows, space for shell.
+- Knock things over and smash them. Bonk Uncle Adam (cartoon slapstick: he spins and lands dizzy) and he turns red and chases Lina. Getting caught costs a heart. In her shell he cannot touch her.
+- Lettuce heals hearts, squash fills shell energy, strawberries make her fast, apples make her jump higher. Leaf coins buy shells and patterns in the shop.
+- Menu: Storybook (chapters and missions), Shop, camera view, Music, Sound, Trophies, and Tell us.
+- Progress is saved on this device. Saves from before the story existed keep their coins and finished missions.
+
+## The code
+
+Everything is in `index.html`. To jump around it, search for `// ----------`, which starts each section. Missions are added with `defineMission({...})`, and the story text is in `CHAPTERS`.
 
 Run locally: `python3 -m http.server` in this folder, open http://localhost:8000 (WASD or arrows, space for shell).
 Live: https://abroniewski.github.io/i-am-lena-game/
@@ -47,6 +63,7 @@ Each play stretch gets a `play_id`. Events:
 | `player_selected` | Gate / switch / `?player=` |
 | `mission_complete` | `mission`, `done`, `total`, `reward` |
 | `all_missions_done` | Full clear |
+| `chapter_started` / `chapter_finished` | `chapter`, `title` |
 | `missions_opened` | Mission board |
 | `shop_opened` / `shop_purchase` | Purchase includes `kind`, `item`, `price` |
 | `view_changed` | Camera mode name |
