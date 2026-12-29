@@ -1209,8 +1209,10 @@ function floorRect(x0, x1, z0, z1, color, tex = TEX.wood) {
 }
 // upstairs slab: top at yTop, physics included, no cast shadow (a lid must not black out the ground floor)
 // The old flat colours pick the material: beige is wood, pale green-grey is bathroom tile, the rest carpet.
+const SLABS = [];   // the camera may not sit inside one of these, or it looks right through the ceiling
 function floorRectAt(yTop, x0, x1, z0, z1, color) {
   if (x1 - x0 <= 0.02 || z1 - z0 <= 0.02) return;
+  if (yTop === UPSTAIRS_Y) SLABS.push([x0, x1, z0, z1]);
   const y = yTop - UPSTAIRS_SLAB / 2;
   const look = color === 0xd8b98a || color === 0xc9b48a ? [0xd6a877, TEX.wood] : color === 0xd5ddd8 || color === 0xd0ccc4 ? [0xcdeae4, TEX.tile] : color === 0xc2b49a ? [0xe0c9a4, TEX.carpet] : [color, TEX.carpet];
   floorPiece((x0 + x1) / 2, y, (z0 + z1) / 2, x1 - x0, UPSTAIRS_SLAB, z1 - z0, ...look);
@@ -1555,6 +1557,13 @@ const BED = { x0: 3.72, x1: 5.95, z0: 5.6, z1: 7.9, top: 0.5 };   // the big bed
   floorRectAt(Y, R.walkIn[0], R.master[1], R.walkIn[3], R.master[3], 0x9b8bb8);
   for (const r of [R.hallUpW, R.hallUpN, R.hallUpL, R.hallUpE]) floorRectAt(Y, ...r, 0xd8b98a);
 
+  // ceilings: they face down only, so the view from above and the floor upstairs never see them
+  {
+    const rects = [...SLABS.map((r) => [...r, UPSTAIRS_CEILING - 0.008]), [0, 2.7, 4.5, 8.73, 5.49]], pos = [], col = [], c = new THREE.Color();
+    for (const [x0, x1, z0, z1, y] of rects) { pos.push(x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z0, x1, y, z1, x0, y, z1); c.set(0xf3e9d6); for (let i = 0; i < 6; i++) col.push(c.r, c.g, c.b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const lid = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true })); lid.userData.keep = true; scene.add(lid);
+  }
   const upWall = (alongX, c, a, b, gaps = [], header = true) => wallSegAt(Y, alongX, c, a, b, gaps, header, WALL_H, true);
   upWall(true, 0, -4.36, 10.36, [], false);
   upWall(false, 10.36, 0, 8.73, [], false);
@@ -1830,7 +1839,10 @@ const BED = { x0: 3.72, x1: 5.95, z0: 5.6, z1: 7.9, top: 0.5 };   // the big bed
 const props = []; // { mesh, body, kind, alive }
 const pendingBreaks = new Set();
 // progress (coins, skins, mid-mission) is saved on this device so the kids keep what they bought / collected
-const SAVE_KEY = 'i-am-lena-save';
+// "Jedi Adam" is a tester's name: it plays from chapter 6, and "Jedi Adam 8" from chapter 8. Each has a save of its own.
+const testChapter = (name) => { const m = /^\s*jedi\s+adam(?:\s+(6|7|8|9|10))?\s*$/i.exec(name || ''); return m ? +(m[1] || 6) : 0; };
+const saveKeyFor = (name) => { const n = testChapter(name); return 'i-am-lena-save' + (n ? '-jedi-' + n : ''); };
+const TEST_CHAPTER = testChapter(LinaAnalytics.readStoredName()), SAVE_KEY = saveKeyFor(LinaAnalytics.readStoredName());
 let save = { coins: 0, owned: ['brown'], skin: 'brown', done: [], patterns: ['greek', 'hex', 'none'], pattern: 'greek', progress: {}, pizzaGot: [], paintingsGot: [], balloonsPopped: [] };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch (e) {}
 if (!save.patterns.includes('greek')) { save.patterns.unshift('greek'); if (save.pattern === 'hex' && save.skin === 'brown') save.pattern = 'greek'; }
@@ -5210,9 +5222,11 @@ window.__gameStats = () => ({
       return;
     }
     window.__linaNameReady = true;
+    if (saveKeyFor(name) !== SAVE_KEY) { location.reload(); return; }   // that name has a save of its own
     closeGate();
   });
   btn.addEventListener('pointerdown', (e) => { e.preventDefault(); openGate(true); });
+  if (saveKeyFor(LinaAnalytics.getPlayerName()) !== SAVE_KEY && LinaAnalytics.getPlayer()) location.reload();
   // Early script may already have taken the name while Three.js was loading.
   if (window.__linaNameReady || LinaAnalytics.getPlayer()) {
     needsPlayer = false;
@@ -11684,6 +11698,12 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
   });
 }
 // ---------- open the first missions, now that every section has registered its own ----------
+if (TEST_CHAPTER && !save.testSeeded) {   // first time with a tester's name: finish everything before that chapter, then start fresh from it
+  const n = TEST_CHAPTER, before = CHAPTERS.filter((c) => c.n < n);
+  Object.assign(save, { testSeeded: true, coins: 40, tutorial: 1, shopHinted: true, partyDone: true, clubOpen: true, rushSeen: 1, done: MISSIONS.filter((m) => m.chap < n).map((m) => m.key), storySeen: before.map((c) => c.n), hats: ['none', ...before.map((c) => c.hat), ...(n > 7 ? ['vader'] : [])] });
+  if (n > 6) { save.baseSeen = save.worldSeen = save.baseOpen = true; Object.assign(save.force, { on: true, saber: 2, pull: 2, throw: 2 }); }
+  persist(); location.reload();
+}
 for (const k of missionDone) clearMissionProgress(k);
 refreshActive();
 persistProgress();
@@ -11819,6 +11839,13 @@ const shakeOff = new THREE.Vector3();
   sfx = function (k) { if (SHAKES[k] && !calm.matches) { shakeAmp = SHAKES[k]; shakeT = 0.3; buzz(30); } plainSfx(k); };
 }
 // ----- the chase camera: low behind Lina, looking ahead so the giant room fills the screen -----
+// standing on something tall lifts the camera into the floor between the storeys: hold it under the ceiling, or lift it clear
+function underSlab(x, z, pad) { for (const s of SLABS) if (x > s[0] - pad && x < s[1] + pad && z > s[2] - pad && z < s[3] + pad) return true; return false; }
+function keepOutOfSlab(x, y, z) {
+  if (y < UPSTAIRS_CEILING - 0.1 || !underSlab(x, z, 0.08)) return y;
+  const above = camFocusY > UPSTAIRS_Y - 0.25 || (!underSlab(camFocusX, camFocusZ, 0) && y > UPSTAIRS_Y - 0.09);
+  return above ? Math.max(y, UPSTAIRS_Y + 0.1) : UPSTAIRS_CEILING - 0.1;
+}
 let camFocusX = 0, camFocusY = 0, camFocusZ = 0, camDist = 1, camHigh = 0.4, camRoll = 0;
 function chaseCamera(dt) {
   const lp = lena.position, chase = viewIdx === 0;
@@ -11850,6 +11877,7 @@ function chaseCamera(dt) {
     camera.position.z = Math.max(b.z0 + 0.2, Math.min(b.z1 - 0.2, camera.position.z));
   }
   camera.position.y = Math.max(camera.position.y, groundY(camera.position.x, camera.position.z, camFocusY) + 0.12);
+  camera.position.y = keepOutOfSlab(camera.position.x, camera.position.y, camera.position.z);
   // look past her, a little above: that puts Lina in the lower third with the room opening up ahead
   const open = chase ? (1 - camTight) * Math.max(0, 1 - Math.max(0, camEl - 0.34) / 0.8) : 0;
   const ahead = 0.6 * open;
