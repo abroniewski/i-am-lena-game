@@ -6,7 +6,7 @@ You are Lina, a very small tortoise in a very big cartoon house. Her best friend
 
 ## The story
 
-Six chapters, each with a new place, new missions, a short opening and ending, and a hat to win. Three missions are open at a time. When all but one are done, the chapter's big finale opens.
+Ten chapters, each with a new place, new missions, a short opening and ending, and a hat to win. Three missions are open at a time. When all but one are done, the chapter's big finale opens.
 
 1. **Where is Strawberry?** Living room and playroom.
 2. **Something Smells Yummy.** Kitchen and office, and Oskar's Pizza.
@@ -23,6 +23,7 @@ After the story: a clubhouse to decorate, 30 hidden golden stars, Chaos Rush sco
 - Knock things over and smash them. Bonk Uncle Adam (cartoon slapstick: he spins and lands dizzy) and he turns red and chases Lina. Getting caught costs a heart. In her shell he cannot touch her.
 - Lettuce heals hearts, squash fills shell energy, strawberries make her fast, apples make her jump higher. Leaf coins buy shells and patterns in the shop.
 - Chapter 6 opens the basement. Halfway down the stairs the house turns into a huge imagined world: marching patrols, giant walkers, dinosaurs, a train and a five-room dinosaur RV to walk around in, and a starfighter to fly. Finished missions show up as figures downstairs and as toys in the playroom. Down there SHELL becomes SABER and GRAB becomes FORCE (pull, then throw). Force sparks from side quests level the powers up in Menu, Force powers.
+- Chapters 7 to 10 finish the basement story with 31 more missions: go undercover at the Empire's school, make friends with the dinosaurs, find the rebels behind the fireplace, and pull the Big Plug. There is a speeder and a stegosaurus to ride.
 - Menu: Storybook (chapters and missions), Shop, camera view, Music, Sound, Trophies, and Tell us.
 - Progress is saved on this device. Saves from before the story existed keep their coins and finished missions.
 

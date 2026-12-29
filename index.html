@@ -3089,7 +3089,8 @@ let groundT = 0;
 const HATS = [
   { id: 'none', name: 'No hat' }, { id: 'detective', name: 'Detective hat', chap: 1 }, { id: 'chef', name: 'Chef hat', chap: 2 },
   { id: 'explorer', name: 'Explorer hat', chap: 3 }, { id: 'wizard', name: 'Wizard hat', chap: 4 }, { id: 'party', name: 'Party crown', chap: 5 },
-  { id: 'cadet', name: 'Cadet helmet', chap: 6 },
+  { id: 'cadet', name: 'Cadet helmet', chap: 6 }, { id: 'vader', name: 'Dark mask and cape', chap: 7 }, { id: 'captain', name: 'Captain cap', chap: 7 },
+  { id: 'dinohood', name: 'Dinosaur hood', chap: 8 }, { id: 'rebel', name: 'Rebel pilot helmet', chap: 9 }, { id: 'jedi', name: 'Jedi Master hood', chap: 10 },
 ];
 if (!Array.isArray(save.hats)) save.hats = ['none'];
 // Hat models sit with their brim at y = 0 on top of the head.
@@ -3154,6 +3155,32 @@ function hatParts(id) {
       [tTube, k, [0.125, 0.07, -0.02], [0, 0, 0], [0.004, 0.11, 0.004]], [tDot, 0xff4d4d, [0.125, 0.128, -0.02], [0, 0, 0], 0.011],
     ];
   }
+  if (id === 'vader') {   // the helmet flares over her neck; the mask sits up on her brow so her eyes still show
+    const k = 0x1c1e26, d = 0x3a3e4a;
+    return [
+      [dome, k, [0, -0.004, -0.01], [0, 0, 0], [0.126, 0.13, 0.132]], [new THREE.CylinderGeometry(0.127, 0.178, 0.09, 22, 1, true, 0.75, Math.PI * 2 - 1.5), k, [0, -0.046, -0.012]],
+      [tBox, d, [0, 0.085, 0.02], [0, 0, 0], [0.018, 0.09, 0.2]], [tBox, d, [-0.05, 0.036, 0.112], [-0.3, -0.2, 0.18], [0.07, 0.014, 0.02]], [tBox, d, [0.05, 0.036, 0.112], [-0.3, 0.2, -0.18], [0.07, 0.014, 0.02]],
+      [tCone, 0x565b68, [0, 0.03, 0.132], [0.2, 0, 0], [0.03, 0.05, 0.02]], [tDot, 0xe23b3b, [-0.05, 0.062, 0.112], [0, 0, 0], [0.018, 0.011, 0.008]], [tDot, 0xe23b3b, [0.05, 0.062, 0.112], [0, 0, 0], [0.018, 0.011, 0.008]],
+    ];
+  }
+  if (id === 'captain') {
+    const k = 0x3b4049;
+    return [[new THREE.CylinderGeometry(0.14, 0.115, 0.07, 22), k, [0, 0.05, -0.006], [0.12, 0, 0]], [new THREE.CylinderGeometry(0.114, 0.114, 0.03, 22), 0x24262d, [0, 0.014, 0]], [tBall, 0x24262d, [0, 0.008, 0.115], [0.35, 0, 0], [0.09, 0.009, 0.05]], [tDot, 0xffd23f, [0, 0.06, 0.128], [0, 0, 0], [0.022, 0.022, 0.01]], [tDot, 0xd6342c, [-0.045, 0.056, 0.121], [0, 0, 0], 0.01], [tDot, 0x4c9bff, [0.045, 0.056, 0.121], [0, 0, 0], 0.01]];
+  }
+  if (id === 'dinohood') {
+    const c = 0xe8823a, d = 0xc7602a, p = [[dome, c, [0, -0.012, -0.012], [0, 0, 0], [0.13, 0.135, 0.138]], [new THREE.CylinderGeometry(0.13, 0.15, 0.07, 20, 1, true, 0.8, Math.PI * 2 - 1.6), c, [0, -0.045, -0.012]]];
+    for (const s of [-1, 1]) p.push([tBall, 0xffffff, [s * 0.052, 0.1, 0.072], [0, 0, 0], 0.028], [tDot, 0x14100c, [s * 0.052, 0.104, 0.095], [0, 0, 0], 0.014]);
+    for (let i = 0; i < 6; i++) p.push([tCone, 0xffffff, [-0.06 + i * 0.024, 0.026, 0.12 - Math.abs(i - 2.5) * 0.008], [Math.PI - 0.2, 0, 0], [0.011, 0.028, 0.01]]);
+    for (let i = 0; i < 5; i++) p.push([tCone, d, [0, 0.122 - i * i * 0.006, 0.03 - i * 0.04], [-0.35 * i, 0, 0], [0.012, 0.06, 0.028]]); return p;
+  }
+  if (id === 'rebel') {
+    const w = 0xf4f6f8, r = 0xd6342c, o = 0xf0a030;
+    return [[dome, w, [0, -0.004, -0.006], [0, 0, 0], [0.124, 0.13, 0.128]], [new THREE.CylinderGeometry(0.125, 0.13, 0.04, 22, 1, true, 0.8, Math.PI * 2 - 1.6), w, [0, -0.02, -0.006]], [tBox, r, [0, 0.106, 0], [0, 0, 0], [0.04, 0.05, 0.19]], [tBox, r, [-0.107, 0.03, 0], [0, 0, 0.1], [0.03, 0.05, 0.08]], [tBox, r, [0.107, 0.03, 0], [0, 0, -0.1], [0.03, 0.05, 0.08]], [tBall, o, [0, 0.052, 0.096], [-0.3, 0, 0], [0.09, 0.026, 0.03]], [tTube, 0x24262d, [0.11, -0.03, 0.07], [1.2, 0, 0.3], [0.005, 0.09, 0.005]], [tDot, 0x24262d, [0.088, -0.045, 0.112], [0, 0, 0], 0.014]];
+  }
+  if (id === 'jedi') {
+    const c = 0x8a6238, d = 0x6f4c29;
+    return [[dome, c, [0, -0.008, -0.03], [-0.25, 0, 0], [0.138, 0.14, 0.15]], [new THREE.CylinderGeometry(0.135, 0.185, 0.11, 20, 1, true, 0.85, Math.PI * 2 - 1.7), c, [0, -0.055, -0.026]], [new THREE.TorusGeometry(0.128, 0.018, 8, 22, Math.PI), d, [0, 0.0, 0.055], [-0.25, 0, 0]], [tDot, 0x8fe8ff, [0, 0.132, 0.072], [0, 0, 0], 0.018]];
+  }
   if (id === 'party') {
     const gold = 0xffc828;
     const p = [[new THREE.CylinderGeometry(0.088, 0.08, 0.05, 20, 1, true), gold, [0, 0.022, 0]], [ring(0.08, 0.009), gold, [0, 0, 0], flat], [ring(0.088, 0.007), 0xfff0a0, [0, 0.047, 0], flat]];
@@ -3176,11 +3203,17 @@ function starShape(r) {
 const hatSlot = new THREE.Group(); hatSlot.position.set(0, 0.088, -0.012); hatSlot.rotation.x = -0.12; head.add(hatSlot);
 const hatMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const hatMeshes = {};
+// two outfits come with a cape that hangs over her shell
+const capes = [['vader', 0x15161b, 0x7a1f24], ['jedi', 0x8a6238, 0x6f4c29]].map(([hat, c, lining]) => {
+  const g = new THREE.Group(), s = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.42); g.userData.hat = hat;
+  const m = toonMesh([[s, c, [0, 0, 0], [0, 0, 0], [1, 1, 1]]], hatMat); m.castShadow = true; g.add(m); g.add(toonMesh([[new THREE.TorusGeometry(0.97, 0.05, 6, 30), lining, [0, 0.25, 0], [Math.PI / 2, 0, 0]]], hatMat)); g.scale.set(0.325, 0.38, 0.365); g.position.set(0, -0.012, -0.045); g.rotation.x = -0.12; g.visible = false; shellGroup.add(g); return g;
+});
 function applyHat(id) {
   save.hat = id; persist();
   while (hatSlot.children.length) hatSlot.remove(hatSlot.children[0]);
   if (!(id in hatMeshes)) { const p = hatParts(id); hatMeshes[id] = p ? toonMesh(p, hatMat) : null; }
   if (hatMeshes[id]) hatSlot.add(hatMeshes[id]);
+  capes.forEach((c) => { c.visible = c.userData.hat === id; });
 }
 function giveHat(id) {
   if (!save.hats.includes(id)) save.hats.push(id);
@@ -4145,6 +4178,11 @@ function tortoiseSVG(o) {
     explorer: '<path d="M134 46q4-30 24-30t24 30z" fill="#c9ab6b"/><ellipse cx="158" cy="47" rx="42" ry="8" fill="#b0925a"/><rect x="136" y="38" width="44" height="7" fill="#6b4a2b"/>',
     wizard: '<path d="M158 0l26 52h-52z" fill="#5b4bb5"/><ellipse cx="158" cy="51" rx="36" ry="7" fill="#46399a"/><circle cx="156" cy="30" r="4" fill="#ffe45c"/>',
     cadet: '<path d="M130 50q0-40 29-40t29 40z" fill="#f4f6f8" stroke="#23262e" stroke-width="3"/><rect x="128" y="44" width="62" height="7" fill="#23262e"/><rect x="154" y="10" width="9" height="26" fill="#2f7fe0"/>',
+    vader: '<path d="M124 66q-2-60 35-60t35 60l8 12q-20-12-43-12t-43 12z" fill="#1c1e26" stroke="#3a3e4a" stroke-width="3"/><path d="M138 46l16 5M180 46l-16 5" stroke="#e23b3b" stroke-width="5" stroke-linecap="round"/><path d="M28 60Q90-10 146 74L150 122Q90 96 14 128Z" fill="#15161b"/>',
+    captain: '<path d="M122 22h74l-8 24h-58z" fill="#3b4049"/><path d="M128 46h62q4 8-10 8h-42q-14 0-10-8z" fill="#24262d"/><circle cx="159" cy="34" r="6" fill="#ffd23f"/>',
+    dinohood: '<path d="M126 58q-4-52 34-52t32 52z" fill="#e8823a"/><path d="M128 56l6 9 6-9 6 9 6-9 6 9 6-9 6 9 6-9 6 9 6-9z" fill="#fff"/><circle cx="148" cy="28" r="8" fill="#fff"/><circle cx="172" cy="28" r="8" fill="#fff"/><circle cx="150" cy="29" r="4"/><circle cx="174" cy="29" r="4"/>',
+    rebel: '<path d="M126 58q-2-52 34-52t32 52z" fill="#f4f6f8" stroke="#8d949e" stroke-width="3"/><path d="M150 7h18v24h-18z" fill="#d6342c"/><path d="M130 42q28-14 58 0v10q-30-10-58 0z" fill="#f0a030"/>',
+    jedi: '<path d="M120 84q-6-80 40-80 38 0 34 56-14-28-36-26-26 2-22 46z" fill="#8a6238" stroke="#6f4c29" stroke-width="3"/><path d="M28 60Q90-10 140 78L146 122Q90 96 14 128Z" fill="#8a6238"/>',
     party: '<path d="M134 50l2-30 12 14 10-22 10 22 12-14 2 30z" fill="#ffcf33" stroke="#d99a00" stroke-width="3"/>',
   };
   return '<svg viewBox="0 0 210 150" xmlns="http://www.w3.org/2000/svg">'
@@ -4909,10 +4947,67 @@ const CHAPTERS = [
     outro: [
       ['vader', 'WHO broke my walker? Hoooo... paaah... A tortoise?'],
       ['vader', 'Small. Strong. Very round. You will join my Empire!'],
-      ['droid', 'BEEP. That walker was eating the house power! The lights are back on upstairs.'],
+      ['droid', 'BEEP. That walker ate a lot of house power! But somewhere, something eats even MORE.'],
       ['droid', 'BEEP. Say yes, small friend! Then you can find out what they are building.'],
       ['lina', 'Psst, {name}. We will pretend to be on their side. Undercover tortoise!'],
       ['vader', 'Here is your helmet, Cadet Lina. Training starts... soon. Hoooo... paaah...'],
+    ] },
+  { n: 7, title: 'Cadet Lina', place: 'The Empire', icon: '🦹', hat: 'captain', ready: () => !Base.riding,
+    intro: [
+      ['vader', 'Cadet Lina! Hoooo... paaah. A cadet needs a mask. And a cape. ESPECIALLY a cape.'],
+      ['lina', 'Psst, {name}. If I look like him, nobody will ask questions. Undercover tortoise!'],
+      ['droid', 'BEEP. Do well at the Empire school, and they will tell you the big secret.'],
+      ['vader', 'My washing blew away in the wind. So your cape is... somewhere. Go and find it!'],
+    ],
+    outro: [
+      ['vader', 'You beat me? Hoooo... paaah... I let you win. Obviously. CAPTAIN Lina!'],
+      ['vader', 'Now you may know our secret. We are building... THE BIG PLUG!'],
+      ['vader', 'It will drink ALL the power of the house. Then the next house. Then the whole street!'],
+      ['lina', 'The whole STREET? {name}, we have to stop this. But first we need big friends.'],
+      ['droid', 'BEEP. The biggest friends live in the valley. They have tails. And teeth. BOOP.'],
+    ] },
+  { n: 8, title: 'Dinosaur Duty', place: 'The dinosaur valley', icon: '🦖', hat: 'dinohood', ready: () => !Base.riding,
+    intro: [
+      ['vader', 'Captain! My dinosaurs dig the hole for the Big Plug. But today they will not work!'],
+      ['vader', 'They are grumpy. Go and find out why. I am NOT scared of them. You go.'],
+      ['lina', 'Grumpy dinosaurs, {name}! I think nobody was ever nice to them.'],
+      ['lina', 'So let us be nice. Really, really nice.'],
+    ],
+    outro: [
+      ['lina', 'All better! He had a brick stuck in his tooth. No wonder he was grumpy!'],
+      ['droid', 'BEEP. He says: ROAR. It means: thank you, small round dentist.'],
+      ['lina', 'The dinosaurs will not dig for the Empire any more. They are with US now!'],
+      ['lina', 'Look, {name}, smoke signals from the volcano! Somebody is hiding behind the fire.'],
+    ] },
+  { n: 9, title: 'Rebels Behind the Fire', place: 'The fireplace volcano', icon: '🔥', hat: 'rebel', ready: () => !Base.riding,
+    intro: [
+      ['droid', 'BEEP. Secret radio! It says: we are the REBELS. We hide behind the fire.'],
+      ['lina', 'Rebels! They fight the Empire. But who are they, {name}?'],
+      ['droid', 'Unknown. One of them meows. Two of them meow. BOOP.'],
+      ['lina', 'Then we find their radios first, and cool down that volcano!'],
+    ],
+    outro: [
+      ['strawberry', 'Free! Aunt Beata is VERY tidy. Thank you, Lina!'],
+      ['strawberry', 'We know where the Big Plug is. It sits in the middle of the train tracks, in the south.'],
+      ['strawberry', 'It has one weak spot. But it is guarded, and locked with three keys.'],
+      ['lina', 'Dinosaurs, rebels, one brave {name} and one tortoise. The Empire has no chance!'],
+    ] },
+  { n: 10, title: 'Pull the Plug!', place: 'The Big Plug', icon: '🔌', hat: 'jedi', ready: () => !Base.riding,
+    intro: [
+      ['adam', 'LINA? Are you down there? It is DARK up here! I just hugged a coat rack!'],
+      ['lina', 'Hold on, Uncle Adam! Last chapter, {name}. Today we save the whole street.'],
+      ['strawberry', 'The map to the weak spot was torn in four pieces. The wind took them!'],
+      ['lina', 'Map, keys, friends... and then we PULL THE PLUG!'],
+    ],
+    outro: [
+      ['vader', 'Nooooo! My plug! Hoooo... paaah... Now it is dark. I do not like the dark.'],
+      ['lina', 'Wait. You took ALL that power... because you are afraid of the dark?'],
+      ['vader', 'Maybe. A little. Do not tell the troopers.'],
+      ['lina', 'You only need a night light! Here. It is shaped like a tortoise.'],
+      ['vader', 'It is... beautiful. Hoooo... paaah. Lina, you are a true Jedi Master.'],
+      ['adam', 'The lights are back! And my pizza is DONE! Who wants a slice?'],
+      ['droid', 'BEEP. Lina, look. Under the plug there is a TUNNEL. It goes to the next house...'],
+      ['lina', 'Another house? {name}... are you thinking what I am thinking?'],
     ] },
 ];
 const storyEl = document.getElementById('story');
@@ -9964,7 +10059,7 @@ STAIR.has = (u, z) => Math.abs(u - STAIR.u) < STAIR.hw + 0.15 && z > STAIR.z0 - 
     // the mantelpiece carries a helmet the size of a house
     stand(toonMesh([[tBox, LEGO.dark, [0, 0.05, 0], [0, 0, 0], [0.7, 0.1, 0.5]], ...vaderHead(0, 0.1, 0, 0.62)]), 8.6, 5.7, -13.4, 0, 5.4); stand(makeTie(), 16.2, 7.2, -13.6, 0.5, 5);
   }
-  Base.flames = [];
+  Base.flames = []; Base.fire = 1;
   for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(tCone, new THREE.MeshBasicMaterial({ color: [0xff7a1f, 0xffc23e, 0xff4e1a][i % 3], fog: false })); m.position.set(8.8 + i * 0.8, 1.6, -13.9 - (i % 2) * 0.5); G.add(m); Base.flames.push(m); }
 
   // ----- the coffee-table mesa, south-east: walk (or drive) right under it -----
@@ -10014,7 +10109,7 @@ STAIR.has = (u, z) => Math.abs(u - STAIR.u) < STAIR.hw + 0.15 && z > STAIR.z0 - 
     const palms = [], pines = [], ferns = [];
     for (let i = 0; i < 400 && palms.length < 46; i++) { const u = 17.5 + rnd() * 20.5, z = -11 + rnd() * 25; if (free(u, z)) { palms.push([u, z, 2.6 + rnd() * 2.2]); if (Math.abs(u - 15) < 23) Base.solid(0.16, 1, 0.16, u, 1, z); } }
     for (let i = 0; i < 400 && ferns.length < 90; i++) { const u = 17 + rnd() * 21, z = -11 + rnd() * 26; if (free(u, z)) ferns.push([u, z, 1.2 + rnd() * 1.4]); }
-    for (let i = 0; i < 300 && pines.length < 40; i++) { const u = -8.5 + rnd() * 24, z = rnd() < 0.5 ? -11.6 + rnd() * 4 : 18.8 + rnd() * 4; if (free(u, z) && !(Math.abs(u - 12) < 6 && z < 0)) { pines.push([u, z, 2 + rnd() * 3]); Base.solid(0.14, 1, 0.14, u, 1, z); } }
+    for (let i = 0; i < 300 && pines.length < 40; i++) { const u = -8.5 + rnd() * 24, z = rnd() < 0.5 ? -11.6 + rnd() * 4 : 18.8 + rnd() * 4; if (free(u, z) && !(Math.abs(u - 12) < 6 && z < 0) && !(u > 2 && z > 0 && z < 21)) { pines.push([u, z, 2 + rnd() * 3]); Base.solid(0.14, 1, 0.14, u, 1, z); } }
     for (let i = 0; i < 26; i++) pines.push([44 + rnd() * 5, -7 + rnd() * 24, 0.01]);
     inst((b) => { for (let i = 0; i < 5; i++) b.add(bCyl(0.035, 0.045, 0.16, 7), i % 2 ? 0x8a5a33 : 0x9c6a3e, i * i * 0.008, 0.08 + i * 0.15, 0); for (let i = 0; i < 7; i++) { const a = i * 0.9; b.add(leaf, i % 2 ? 0x57b84f : 0x3f9d45, 0.13 + Math.cos(a) * 0.17, 0.75, Math.sin(a) * 0.17, { r: [0, -a, -0.35], s: [0.2, 0.014, 0.05] }); } }, palms);
     inst((b) => { for (let i = 0; i < 6; i++) { const a = i * 1.05; b.add(leaf, i % 2 ? 0x3f9d45 : 0x2f7a3a, Math.cos(a) * 0.09, 0.09, Math.sin(a) * 0.09, { r: [0, -a, 0.6], s: [0.14, 0.014, 0.045] }); } }, ferns);
@@ -10050,7 +10145,7 @@ STAIR.has = (u, z) => Math.abs(u - STAIR.u) < STAIR.hw + 0.15 && z > STAIR.z0 - 
   } });
   // the real spinosaurus, and the long-necks round the lake
   const spino = makeSpino(); spino.scale.setScalar(4.6); spino.traverse((o) => { if (o.isMesh) o.castShadow = true; }); G.add(spino); Base.bigSpino = { g: spino, a: 0, roar: 9, u: 0, z: 0 };
-  movers.push((dt, t) => { const s = Base.bigSpino; s.a += dt * 0.055; s.u = 24 + Math.cos(s.a) * 3.2; s.z = 5 + 6.0 * Math.sin(s.a) * 0.5 - 7.2; spino.position.set(s.u, Math.abs(Math.sin(t * 1.6)) * 0.06, s.z); spino.rotation.set(0, Math.atan2(-Math.sin(s.a) * 3.2, Math.cos(s.a) * 3), Math.sin(t * 1.6) * 0.03); spino.userData.anim(t * 0.6); s.roar -= dt; if (s.roar < 0) { s.roar = 14 + Math.random() * 10; const d = Math.hypot(s.u + X - lp.x, s.z - lp.z); if (d < 16) { sfx('roar'); if (d < 7) { shakeAmp = 0.02; shakeT = 0.5; } } } });
+  movers.push((dt, t) => { const s = Base.bigSpino; if (s.hold) { s.hold(spino, dt, t); return; } s.a += dt * 0.055; s.u = 24 + Math.cos(s.a) * 3.2; s.z = 5 + 6.0 * Math.sin(s.a) * 0.5 - 7.2; spino.position.set(s.u, Math.abs(Math.sin(t * 1.6)) * 0.06, s.z); spino.rotation.set(0, Math.atan2(-Math.sin(s.a) * 3.2, Math.cos(s.a) * 3), Math.sin(t * 1.6) * 0.03); spino.userData.anim(t * 0.6); s.roar -= dt; if (s.roar < 0) { s.roar = 14 + Math.random() * 10; const d = Math.hypot(s.u + X - lp.x, s.z - lp.z); if (d < 16) { sfx('roar'); if (d < 7) { shakeAmp = 0.02; shakeT = 0.5; } } } });
   const herd = [0, 1, 2, 3].map((i) => { const g = makeOrangeDino(); g.scale.setScalar([8.6, 7.2, 3.4, 7.9][i]); g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); G.add(g); return { g, k: [0, 1.9, 0.42, 4.1][i] }; });
   movers.push((dt, t) => { for (const h of herd) { const a = h.k + t * 0.045; h.g.position.set(23.5 + Math.cos(a) * 4.7, 0, 4.6 + Math.sin(a) * 3.7); h.g.rotation.y = Math.atan2(-Math.sin(a) * 4.7, Math.cos(a) * 3.7); h.g.userData.anim(t * 0.28, true); } });
   // a stegosaurus and her little one, out for a walk between the fort and the road
@@ -10089,7 +10184,7 @@ STAIR.has = (u, z) => Math.abs(u - STAIR.u) < STAIR.hw + 0.15 && z > STAIR.z0 - 
   const birds = [0, 1, 2, 3].map((i) => { const g = new THREE.Group(), b = partsBuilder(); b.add(tBall, 0x9c5230, 0, 0, 0, { s: [0.12, 0.1, 0.36] }); b.add(tCone, 0xe8b04a, 0, 0.05, 0.55, { r: [Math.PI / 2, 0, 0], s: [0.06, 0.5, 0.06] }); b.add(tCone, 0xd6442f, 0, 0.14, 0.2, { r: [-1.1, 0, 0], s: [0.04, 0.4, 0.05] }); g.add(b.mesh(vcLambert)); const w = [-1, 1].map((s) => { const m = new THREE.Mesh(wingG, wingM); m.scale.x = s; g.add(m); return m; }); g.scale.setScalar(1.2); G.add(g); return { g, w, k: i * 1.6 }; });
   movers.push((dt, t) => { for (const b of birds) { const a = -t * 0.25 + b.k; b.g.position.set(20 + Math.cos(a) * (8 + b.k), 7 + b.k * 0.5 + Math.sin(t * 0.6 + b.k), -4 + Math.sin(a) * 6); b.g.rotation.y = Math.atan2(Math.sin(a) * (8 + b.k), -Math.cos(a) * 6); const f = Math.sin(t * 5 + b.k) * 0.5 + 0.1; b.w[0].rotation.z = -f; b.w[1].rotation.z = f; } });
   // the volcano breathes
-  movers.push((dt, t) => { Base.flames.forEach((m, i) => { const k = 1 + Math.sin(t * (4 + i % 3) + i * 1.7) * 0.28; m.scale.set(0.62, 2.4 * k, 0.34); m.position.y = 0.2 + 1.2 * k; }); });
+  movers.push((dt, t) => { Base.flames.forEach((m, i) => { const k = 1 + Math.sin(t * (4 + i % 3) + i * 1.7) * 0.28; m.scale.set(0.62, 2.4 * k * Base.fire, 0.34); m.position.y = 0.2 + 1.2 * k * Base.fire; }); });
   // heroes that have been earned
   let heroAt = null;
   movers.push((dt, t) => { let near = null; for (const h of Base.heroes) { h.g.visible = missionDone.has(h.key) || (h.key === 'cats' && missionDone.has('home')); h.g.rotation.y = Math.PI + Math.sin(t * 0.6 + h.u) * 0.5; if (h.g.visible && Math.hypot(lp.x - X - h.u, lp.z - h.z) < 0.6) near = h; } if (near && near !== heroAt) { toast(near.line); sfx('sparkle'); } heroAt = near; });
@@ -10258,7 +10353,7 @@ if (!save.force || typeof save.force !== 'object') save.force = { on: false, sab
   for (const t of towers) t.list.forEach((p) => setLoose(p, false));
   const towerOf = (p) => towers.find((t) => t.list.includes(p));
   const goHome = (p) => { const h = p.home; p.body.position.set(h.x, h.y, h.z); p.body.quaternion.set(0, 0, 0, 1); p.body.velocity.set(0, 0, 0); p.body.angularVelocity.set(0, 0, 0); p.body.wakeUp(); p.moved = -1; };
-  Force.goHome = goHome;
+  Force.goHome = goHome; Force.addBlock = addBlock;
 
   // small things the Force can fetch from far away: { g, u, y, z, get(), on() }
   Force.addPull = (o) => { o.body = { position: o.at = new CANNON.Vec3(X + o.u, o.y, o.z), mass: 0 }; o.pull = true; Force.pulls.push(o); return o; };
@@ -10274,7 +10369,7 @@ if (!save.force || typeof save.force !== 'object') save.force = { on: false, sab
         const cos = d < 0.25 ? 1 : (Math.sin(yaw) * dx + Math.cos(yaw) * dz) / d, s = d * (1.7 - cos) + extra;
         if (s < bs && (cos > 0.1 || d < 0.6)) { bs = s; best = o; }
       };
-      if (hasForce()) for (const o of Force.pulls) if (o.on() && !flying(o)) look(o, o.at, -0.5);
+      if (hasForce()) for (const o of Force.pulls) if (o.on() && !flying(o)) look(o, o.at, o.first ? -9 : -0.5);
       for (const p of Force.blocks) if (!p.held && !flying(p)) look(p, p.body.position, p.group === 'ammo' ? 0 : 0.35);
       return best;
     };
@@ -10468,7 +10563,7 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
   gab.g.scale.setScalar(1.35); G.add(gab.g); Base.gablin = gab;
   Base.targets.push({ u: gab.u, y: 0.26, z: gab.z, r: 0.3, h: 0.45, bonus: 0.4, on: () => gab.chew < 0.8, hit(p) {
     gab.chew = 1.1; sfx('chomp'); burst(v3(gab.u, 0.35, gab.z), 0xffffff, 8, { size: 0.4, up: 2, spread: 1.4, colorFn: (i) => [0xd6342c, 0x2a6fd0, 0xf6c22d][i % 3] });
-    p.body.position.set(p.home.x, 3, p.home.z); goHome(p); const n = quest('gablin'); gab.fed++;
+    p.body.position.set(p.home.x, 3, p.home.z); goHome(p); const n = quest('gablin'); gab.fed++; Base.ev('gab');
     gab.say.say(n && n < 6 ? `Cap! Cap! Cap! ${n}/6` : gab.fed % 4 === 3 ? 'BUUURP!' : 'Cap! Cap! Cap!', 2); if (!n) addCoins(1);
   } });
   Force.solids.push({ get u() { return gab.u; }, get z() { return gab.z; }, r: 0.14, hit() { gab.say.say('Hihihi! That tickles!'); gab.chew = 0.5; sfx('boing'); } });
@@ -10556,14 +10651,14 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
     if (rumbleT > 0) { rumbleT -= dt; if (rumbleT <= 0) { shakeAmp = 0.03; shakeT = 1.2; noise(1.2, 0.2); tone(60, 34, 1.3, 'sawtooth', 0.12); } }
     // which side of the seam is she on? The house side looks like a house, the other side like the story
     {
-      const base = inBase(lp.x), onStairs = base && STAIR.has(lp.x - X, lp.z);
+      const base = inBase(lp.x), onStairs = base && !Base.riding && STAIR.has(lp.x - X, lp.z);
       Base.homeSide = onStairs && lp.z > STAIR.seam + (Base.homeSide ? -0.12 : 0.12);
       const want = base && !Base.homeSide;
       if (Base.inside !== want) { look(want); setCam(); if (onStairs) Base.cross(want); }
       Base.stairTick(dt, base);
     }
     // Beep is not in the garden or the clubhouse while the Empire has him
-    const taken = currentChapter() >= 6; if (droid.g.visible === taken) droid.g.visible = !taken; if (taken) { droid.cool = 1; for (const q of Club.guests) if (q.who === 'droid') q.g.visible = false; }
+    const ch6 = currentChapter(), taken = ch6 >= 6 && ch6 <= 10; Base.beep.visible = taken; if (droid.g.visible === taken) droid.g.visible = !taken; if (taken) { droid.cool = 1; for (const q of Club.guests) if (q.who === 'droid') q.g.visible = false; }
     if (trip) { trip.t += dt; lenaBody.velocity.set(0, 0, 0); jumpCool = 0.2; if (trip.mid && trip.t > 0.34) { const m = trip.mid; trip.mid = null; m(); fade.style.opacity = 0; } if (trip.t > 0.8) trip = null; }
     if (!trip && isOpen()) {
       if (inBase(lp.x)) { if (Base.homeSide && lp.z > STAIR.z1 - 0.3) Base.travel(false); }
@@ -10637,8 +10732,8 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
   const HINTS = ['Bzzt! The lights are flickering again', 'Uncle Adam: Not the lights AGAIN!', 'Brrr-ZAP! What is wrong with the power?', 'Hmm. The lights went hoooo... paaah...'];
   let hint = 0;
   onTick((dt) => {
-    const ch = currentChapter(), house = inHome() || Base.homeSide, busy = isActive('power6') || isActive('breaker6'), trouble = ch === 5 || ch === 6;
-    // now and then, from the last chapter upstairs until the walker falls, everything blinks
+    const ch = currentChapter(), house = inHome() || Base.homeSide, busy = isActive('power6') || isActive('breaker6'), trouble = ch >= 5 && ch <= 10;
+    // now and then, from the last chapter upstairs until the Big Plug is pulled, everything blinks
     if (trouble && house && !paused) { next -= dt; if (next <= 0) { next = busy ? 7 + Math.random() * 6 : 38 + Math.random() * 25; flicker = 1.5; noise(0.5, 0.04); tone(90, 60, 0.6, 'sawtooth', 0.05); setTimeout(() => sfx('spark'), 420); if (!busy && !Base.homeSide) toast(HINTS[hint++ % HINTS.length]); } }
     flicker = Math.max(0, flicker - dt);
     const t = performance.now() / 1000, blink = flicker > 0 && (Math.sin(t * 34) + Math.sin(t * 21.7)) > 0.1 ? 0.62 : 0, want = !house || !trouble ? 0 : Math.max(blink, busy && flip < 0 ? 0.3 : 0);
@@ -10679,7 +10774,7 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
     for (const k of toys) { const on = home && (k.key ? missionDone.has(k.key) : (save.force.quests.gablin || 0) >= 6); if (k.g.visible !== on) k.g.visible = on; if (on && Math.hypot(lp.x - k.x, lp.z - k.z) < 0.55) near = k; if (k.hang) k.g.rotation.y += 0.05; }
     if (near && near !== last) toast(near.line); last = near;
   });
-  Base.toys = toys;
+  Base.toys = toys; Base.toy = toy;
 }
 // ---------- the stairs: a plain house stairwell on one side of the seam, a hangar ramp on the other ----------
 // Both looks stand in exactly the same place. Which one is drawn depends on the side Lina is on, so looking back up from
@@ -10949,7 +11044,7 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
       if (scene6 > 7.4) scene6 = -1;
     }
     const open = missionDone.has('gate6') || scene6 > 2, want = open ? 1.16 : 0; gateY += Math.max(-dt * 0.9, Math.min(dt * 0.9, want - gateY)); gate.position.y = gateY; gateBody.collisionResponse = gateY < 0.5;
-    const out = open ? Math.min(1, Math.max(0, scene6 >= 0 ? (scene6 - 3.2) / 2 : 1)) : 0; vader.visible = open; vader.position.z = missionDone.has('gate6') && scene6 < 0 ? 2.75 : 2.75 + out * 0.85; if (missionDone.has('gate6') && scene6 < 0) vader.position.x = 6.75;
+    const out = open ? Math.min(1, Math.max(0, scene6 >= 0 ? (scene6 - 3.2) / 2 : 1)) : 0; vader.visible = open; if (Base.vaderHold) return; vader.position.z = missionDone.has('gate6') && scene6 < 0 ? 2.75 : 2.75 + out * 0.85; if (missionDone.has('gate6') && scene6 < 0) vader.position.x = 6.75;
     vader.position.y = out > 0 && out < 1 ? Math.abs(Math.sin(t * 5)) * 0.015 : 0; vader.rotation.y = scene6 < 0 && open ? Math.atan2(lp.x - X - vader.position.x, lp.z - vader.position.z) : 0; vader.userData.anim(t);
   }
   // Vader has a few words for anyone who comes back
@@ -10960,15 +11055,17 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
     const t = performance.now() / 1000;
     stick.visible = !save.force.on || isActive('saber6'); stick.rotation.y = t; stick.position.y = 0.2 + Math.sin(t * 2) * 0.015;
     tickSneak(dt, t); tickWalker(dt, t);
-    if (missionDone.has('gate6') && scene6 < 0) { vT -= dt; if (vT <= 0 && dist(vader.position.x, vader.position.z) < 1.6) { vT = 6; vSay.say(VLINES[Math.floor(Math.random() * VLINES.length)]); } vSay.tick(dt, vader.position.x, 0.78, vader.position.z); }
+    if (missionDone.has('gate6') && scene6 < 0 && !Base.vaderHold) { vT -= dt; if (vT <= 0 && dist(vader.position.x, vader.position.z) < 1.6) { vT = 6; vSay.say(VLINES[Math.floor(Math.random() * VLINES.length)]); } vSay.tick(dt, vader.position.x, 0.78, vader.position.z); }
   });
   missionByKey('gate6').done = () => Force.gain(3);
   if (missionDone.has('gate6')) { gateY = 1.16; }
-  Base.walker = W; Base.boxes = boxes; Base.plans = plans; Base.beam = beam; Base.later = later;
+  Base.vader = vader; Base.vaderSay = vSay; Base.walker = W; Base.boxes = boxes; Base.plans = plans; Base.beam = beam; Base.later = later;
 }
 // ---------- things to climb into: the dinosaur RV (five rooms), the train (five cars), a starfighter and a giant walker ----------
 {
   const G = Base.g, X = BASE.x0, lp = lenaBody.position, dist = Base.dist, v3 = (u, y, z) => new THREE.Vector3(X + u, y, z), O = {}, O2 = {};
+  // small events the missions listen to
+  const ears = {}; Base.hear = (k, fn) => { (ears[k] = ears[k] || []).push(fn); }; Base.ev = (k, v) => { for (const f of ears[k] || []) f(v); };
   const HW = 0.66, HL = 1.4, FLOOR = 0.17, GAP = 2.98;   // half width, half length, floor height, car to car
   // one car. body(b, g) furnishes it; the top half hides while she is inside, so you can see in
   const makeCar = (o) => {
@@ -11024,12 +11121,12 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
     { name: 'the kitchen', side: 0xf4f5f7, trim: 0xd6342c, roof: 0xd6342c, floor: 0xf6dfa8, body(b, g, t, on) {
       b.add(tBox, 0xd8dce2, -0.44, 0.35, 0.86, { s: [0.32, 0.36, 0.9] }); b.add(tBox, 0x24262d, -0.27, 0.34, 0.86, { s: [0.02, 0.2, 0.34] }); g.add(tBox, 0xff8a2a, -0.26, 0.34, 0.86, { s: [0.02, 0.14, 0.26] }); b.add(bCyl(0.13, 0.13, 0.03, 16), 0xe9b45a, -0.44, 0.55, 0.86); b.add(bCyl(0.1, 0.1, 0.035, 16), 0xe4604c, -0.44, 0.555, 0.86);
       for (const y of [0.3, 0.62]) { b.add(tBox, 0x8a5a33, 0.42, y, -0.85, { s: [0.4, 0.05, 0.86] }); b.add(tBox, y < 0.5 ? 0x3c8ed8 : 0xf07aa0, 0.42, y + 0.05, -0.75, { s: [0.36, 0.06, 0.62] }); b.add(tBox, 0xffffff, 0.42, y + 0.07, -1.18, { s: [0.3, 0.07, 0.16] }); } b.add(tBox, 0x8a5a33, 0.24, 0.45, -0.45, { s: [0.04, 0.6, 0.04] }); dinoBadge(b); stripes(b, 0x2a6fd0, 0.45);
-      on(-0.2, 0.86, 0.26, () => { sfx('sparkle'); sfx('eat'); linaMood('eat'); addCoins(1); toast('Dinosaur pizza! With extra leaves. Yum!', { kind: 'celebrate' }); }); on(0.24, -0.85, 0.24, () => { sfx('boing'); lenaBody.velocity.y = 3; toast('Bouncy bunk bed! BOING!'); });
+      on(-0.2, 0.86, 0.26, () => { sfx('sparkle'); Base.ev('pizza'); sfx('eat'); linaMood('eat'); addCoins(1); toast('Dinosaur pizza! With extra leaves. Yum!', { kind: 'celebrate' }); }); on(0.24, -0.85, 0.24, () => { sfx('boing'); lenaBody.velocity.y = 3; toast('Bouncy bunk bed! BOING!'); });
     } },
     { name: 'the egg lab', side: 0xeaf4f8, trim: 0x58b8d8, roof: 0x58b8d8, floor: 0xffffff, body(b, g, t, on) {
       for (const [x, z, c] of [[0.42, 0.95, 0xf3e6c8], [0.42, 0.55, 0xffc9a0], [-0.42, -0.95, 0xcfe8b8]]) { egg(b, x, z, c); g.add(tBall, 0xffe9a8, x, FLOOR + 0.02, z, { s: [0.17, 0.01, 0.17] }); }
       b.add(tBox, 0xd8dce2, -0.45, 0.35, 0.8, { s: [0.3, 0.36, 0.9] }); b.add(bCyl(0.02, 0.02, 0.22, 8), 0x24262d, -0.44, 0.62, 0.6, { r: [0.4, 0, 0] }); b.add(tBox, 0x24262d, -0.44, 0.54, 0.62, { s: [0.12, 0.02, 0.14] }); for (let i = 0; i < 3; i++) g.add(bCyl(0.035, 0.035, 0.14, 10), [0x7dff6a, 0xff8ad8, 0x58d0ff][i], -0.44, 0.6, 0.8 + i * 0.13); g.add(tBox, 0x9fe8ff, 0.62, 0.45, -0.85, { s: [0.02, 0.16, 0.5] }); dinoBadge(b);
-      [[0.42, 0.95], [0.42, 0.55], [-0.42, -0.95]].forEach(([x, z]) => on(x * 0.62, z, 0.2, (v, th) => { if (pup.on) { sfx('sparkle'); toast('Shhh. The other eggs are asleep.'); return; } if (th.did) return; th.did = true; hatch++; sfx('pop'); shakeAmp = 0.004; shakeT = 0.2; toast(['Tap tap. Something is moving in there!', 'CRACK! A tiny nose!', 'IT HATCHED! A baby dino!'][hatch - 1], { kind: 'celebrate' }); if (hatch >= 3) { pup.on = true; pup.fresh = true; baby.visible = true; sparkle(lp, 0xffe9a8, 24); setTimeout(() => sfx('meow'), 300); linaMood('happy'); } }));
+      [[0.42, 0.95], [0.42, 0.55], [-0.42, -0.95]].forEach(([x, z]) => on(x * 0.62, z, 0.2, (v, th) => { Base.ev('egg'); if (pup.on) { sfx('sparkle'); toast('Shhh. The other eggs are asleep.'); return; } if (th.did) return; th.did = true; hatch++; sfx('pop'); shakeAmp = 0.004; shakeT = 0.2; toast(['Tap tap. Something is moving in there!', 'CRACK! A tiny nose!', 'IT HATCHED! A baby dino!'][hatch - 1], { kind: 'celebrate' }); if (hatch >= 3) { pup.on = true; pup.fresh = true; baby.visible = true; sparkle(lp, 0xffe9a8, 24); setTimeout(() => sfx('meow'), 300); linaMood('happy'); } }));
     } },
     { name: 'the lookout nose', side: 0x2a9d9d, trim: 0xf4f5f7, roof: 0x7fdcd8, glass: 0x7fdcd8, floor: 0x3b4049, last: true, body(b, g, t, on) {
       b.add(tBox, 0x2a9d9d, 0, 0.34, -1.5, { s: [0.9, 0.34, 0.24] }); t.add(tBall, 0x7fdcd8, 0, 0.8, -1.3, { s: [0.62, 0.44, 0.44] }); g.add(tBox, 0xff4b3a, 0.4, 0.4, -1.63, { s: [0.14, 0.08, 0.02] }); g.add(tBox, 0xff4b3a, -0.4, 0.4, -1.63, { s: [0.14, 0.08, 0.02] });
@@ -11043,11 +11140,11 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
     { name: 'the engine', side: 0x2c303a, trim: 0xd6342c, roof: 0xd6342c, nose: true, floor: 0x59606c, h: 1.2, wheels: [-0.95, -0.3, 0.35, 1.0], body(b, g, t, on) {
       b.add(bCyl(0.44, 0.48, 0.7, 20), 0x2c303a, 0, 0.6, 1.62, { r: [Math.PI / 2, 0, 0] }); b.add(bCyl(0.4, 0.4, 0.06, 20), 0xd6342c, 0, 0.6, 2.0, { r: [Math.PI / 2, 0, 0] }); g.add(bCyl(0.13, 0.13, 0.05, 16), 0xfff6c8, 0, 0.72, 2.03, { r: [Math.PI / 2, 0, 0] }); b.add(bCyl(0.1, 0.13, 0.44, 12), 0x24262d, 0, 1.12, 1.72); b.add(bCyl(0.16, 0.12, 0.1, 12), 0xffd23f, 0, 1.36, 1.72); b.add(tCone, 0xffd23f, 0, 0.13, 2.0, { r: [Math.PI / 2, 0, 0], s: [0.55, 0.3, 0.12] });
       b.add(tBox, 0x24262d, 0, 0.38, 1.2, { s: [1.1, 0.4, 0.16] }); g.add(tCone, 0xff8a2a, 0.3, 0.36, 1.1, { s: [0.1, 0.18, 0.03] }); for (let i = 0; i < 4; i++) b.add(bCyl(0.05, 0.05, 0.02, 12), 0xffffff, -0.45 + i * 0.16, 0.5, 1.11, { r: [Math.PI / 2, 0, 0] }); b.add(bCyl(0.02, 0.02, 0.24, 8), 0xffd23f, -0.3, 0.42, 0.98, { r: [0.5, 0, 0] }); b.add(tDot, 0xd6342c, -0.3, 0.54, 1.04, { s: [0.045, 0.045, 0.045] });
-      on(-0.3, 0.92, 0.26, (v) => { toot(); v.boost = 5; toast('TOOT TOOT! Full steam ahead!', { kind: 'celebrate' }); }); } },
+      on(-0.3, 0.92, 0.26, (v) => { Base.ev('toot'); toot(); v.boost = 5; toast('TOOT TOOT! Full steam ahead!', { kind: 'celebrate' }); }); } },
     { name: 'the trooper coach', side: 0x7a869c, trim: 0xf4f5f7, floor: 0x3b4049, body(b, g, t, on) { [[-0.42, 1.0], [0.42, 1.0], [-0.42, 0.6], [-0.42, -0.6], [0.42, -0.6], [0.42, -1.05]].forEach(([x, z], i) => { seatRow(b, 0xd6342c, x, z); if (i !== 2) sit(b, x, z, [0xf0b820, 0xd6342c, 0x2a6fd0][i % 3]); on(x * 0.5, z, 0.2, () => { tone(300, 340, 0.08, 'square', 0.04); toast(['Ticket please! No ticket? Fine, fine.', 'Are we there yet?', 'This seat is free. Bouncy too!', 'I packed bricks for lunch.', 'Do not lick the windows.', 'My helmet has no window. It is dark.'][i]); }); }); } },
     { name: 'the snack car', side: 0xf6c22d, trim: 0x7a4a2a, roof: 0x7a4a2a, floor: 0xf4e6cc, body(b, g, t, on) { b.add(tBox, 0x8a5a33, 0.42, 0.36, -0.85, { s: [0.34, 0.38, 0.9] }); b.add(tBox, 0xfff2d8, 0.42, 0.56, -0.85, { s: [0.4, 0.03, 0.94] }); for (let i = 0; i < 4; i++) { b.add(bCyl(0.045, 0.035, 0.09, 12), [0xd6342c, 0x3c8ed8, 0xffffff, 0x6fb84a][i], 0.4, 0.62, -1.15 + i * 0.2); b.add(tBall, 0xffffff, 0.4, 0.67, -1.15 + i * 0.2, { s: [0.04, 0.02, 0.04] }); } b.add(bCyl(0.2, 0.2, 0.03, 18), 0xffffff, -0.4, 0.42, 0.85); b.add(bCyl(0.03, 0.05, 0.25, 8), 0x59606c, -0.4, 0.29, 0.85); on(0.16, -0.85, 0.24, () => { sfx('eat'); linaMood('eat'); boost.speedT = 6; addCoins(1); toast('Hot cocoa! Turbo tortoise!', { kind: 'celebrate' }); }); } },
-    { name: 'the cargo car', side: 0x8a5a33, trim: 0x59606c, floor: 0xb98249, body(b, g, t, on) { [[0.4, 0.95], [0.4, -0.7], [-0.4, 0.75], [-0.4, -1.0]].forEach(([x, z], i) => { b.add(tBox, i % 2 ? 0xc9a463 : 0x9c6a3e, x, FLOOR + 0.13, z, { s: [0.34, 0.26, 0.4] }); if (i % 2 === 0) { b.add(tBall, 0xf3e6c8, x, FLOOR + 0.3, z, { s: [0.08, 0.1, 0.08] }); } else for (let k = 0; k < 4; k++) b.add(tDot, 0xffd23f, x + (k % 2 - 0.5) * 0.14, FLOOR + 0.29, z + (k > 1 ? 0.08 : -0.08), { s: [0.05, 0.03, 0.05] }); on(x * 0.45, z, 0.18, () => { sfx('pop'); sfx('click'); toast(i % 2 ? 'A box of golden bolts. Beep would love this!' : 'A dino egg! It is having a nap.'); }); }); } },
-    { name: 'the star car', side: 0x3f4f9c, trim: 0xffd23f, floor: 0x24305c, bubble: true, last: true, body(b, g, t, on) { t.add(new THREE.SphereGeometry(0.62, 18, 7, 0, Math.PI * 2, 0, Math.PI / 2), 0xaee6ff, 0, 1.2, 0, { s: [1, 0.55, 2.1] }); for (let i = 0; i < 18; i++) g.add(tDot, 0xffffff, ((i * 37) % 11 - 5) * 0.1, FLOOR + 0.006, ((i * 53) % 23 - 11) * 0.11, { s: [0.014, 0.004, 0.014] }); for (const s of [-1, 1]) { b.add(tBox, 0xffd23f, s * 0.44, FLOOR + 0.07, 0.9, { s: [0.24, 0.1, 0.7] }); b.add(tBox, 0xffd23f, s * 0.44, FLOOR + 0.07, -0.9, { s: [0.24, 0.1, 0.7] }); } on(0, -1.0, 0.24, () => { sfx('star'); sparkle(lp, 0xfff2a8, 20); toast('Make a wish on a shooting star!', { kind: 'celebrate' }); }); } },
+    { name: 'the cargo car', side: 0x8a5a33, trim: 0x59606c, floor: 0xb98249, body(b, g, t, on) { [[0.4, 0.95], [0.4, -0.7], [-0.4, 0.75], [-0.4, -1.0]].forEach(([x, z], i) => { b.add(tBox, i % 2 ? 0xc9a463 : 0x9c6a3e, x, FLOOR + 0.13, z, { s: [0.34, 0.26, 0.4] }); if (i % 2 === 0) { b.add(tBall, 0xf3e6c8, x, FLOOR + 0.3, z, { s: [0.08, 0.1, 0.08] }); } else for (let k = 0; k < 4; k++) b.add(tDot, 0xffd23f, x + (k % 2 - 0.5) * 0.14, FLOOR + 0.29, z + (k > 1 ? 0.08 : -0.08), { s: [0.05, 0.03, 0.05] }); on(x * 0.45, z, 0.18, () => { Base.ev('cargo'); sfx('pop'); sfx('click'); toast(i % 2 ? 'A box of golden bolts. Beep would love this!' : 'A dino egg! It is having a nap.'); }); }); } },
+    { name: 'the star car', side: 0x3f4f9c, trim: 0xffd23f, floor: 0x24305c, bubble: true, last: true, body(b, g, t, on) { t.add(new THREE.SphereGeometry(0.62, 18, 7, 0, Math.PI * 2, 0, Math.PI / 2), 0xaee6ff, 0, 1.2, 0, { s: [1, 0.55, 2.1] }); for (let i = 0; i < 18; i++) g.add(tDot, 0xffffff, ((i * 37) % 11 - 5) * 0.1, FLOOR + 0.006, ((i * 53) % 23 - 11) * 0.11, { s: [0.014, 0.004, 0.014] }); for (const s of [-1, 1]) { b.add(tBox, 0xffd23f, s * 0.44, FLOOR + 0.07, 0.9, { s: [0.24, 0.1, 0.7] }); b.add(tBox, 0xffd23f, s * 0.44, FLOOR + 0.07, -0.9, { s: [0.24, 0.1, 0.7] }); } on(0, -1.0, 0.24, () => { Base.ev('star'); sfx('star'); sparkle(lp, 0xfff2a8, 20); toast('Make a wish on a shooting star!', { kind: 'celebrate' }); }); } },
   ];
 
   const vehicle = (specs, loop, cruise, o) => { const v = { cars: specs.map(makeCar), loop, cruise, v: 0, d: o.d, stops: o.stops.map((s) => ({ ...s, d: (loop.near(s.u, s.z) + 2 * GAP) % loop.len })), wait: 0, boost: 0, name: o.name, next: 0 }; return v; };
@@ -11058,7 +11155,7 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
   const pose = (v) => { v.cars.forEach((c, i) => { const d = v.d - i * GAP; v.loop.at(d + 0.8, O); v.loop.at(d - 0.8, O2); c.pu = c.u; c.pz = c.z; c.pa = c.a; c.u = (O.u + O2.u) / 2; c.z = (O.z + O2.z) / 2; c.a = Math.atan2(O.u - O2.u, O.z - O2.z); c.g.position.set(c.u, 0, c.z); c.g.rotation.y = c.a; }); };
   const local = (c, u, z, a, out) => { const du = u - c[a ? 'pu' : 'u'], dz = z - c[a ? 'pz' : 'z'], an = a ? c.pa : c.a, s = Math.sin(an), k = Math.cos(an); out.x = du * k - dz * s; out.z = du * s + dz * k; return out; }, L = {};
   const world = (c, x, z) => { const s = Math.sin(c.a), k = Math.cos(c.a); lp.x = X + c.u + x * k + z * s; lp.z = c.z - x * s + z * k; };
-  const ride = (v, i, x, z) => { const first = !Base.riding; Base.riding = { v, i }; const c = v.cars[i]; world(c, x, z); lenaBody.collisionResponse = false; dropHeld(); v.cars.forEach((k, j) => { k.top.visible = Math.abs(j - i) > 1; }); if (first && !firstPerson && !overview) { camEl = 0.74; camD = 1.5; } sfx(first ? 'door' : 'pop'); v.at = v.at || {}; if (!v.at[i]) { v.at[i] = true; toast(`You are in ${c.o.name}!`); if (v === train && !Force.cars().includes(i)) { Force.cars().push(i); Force.quest('cars'); } if (Base.onRoom) Base.onRoom(v, i); } };
+  const ride = (v, i, x, z) => { const first = !Base.riding; Base.riding = { v, i }; const c = v.cars[i]; world(c, x, z); lenaBody.collisionResponse = false; dropHeld(); v.cars.forEach((k, j) => { k.top.visible = Math.abs(j - i) > 1; }); if (first && !firstPerson && !overview) { camEl = 0.74; camD = 1.5; } sfx(first ? 'door' : 'pop'); v.at = v.at || {}; if (!v.at[i]) { v.at[i] = true; toast(`You are in ${c.o.name}!`); if (v === train && !Force.cars().includes(i)) { Force.cars().push(i); Force.quest('cars'); } if (Base.onRoom) Base.onRoom(v, i); } Base.ev(v.name + i); };
   Force.cars = () => { const q = save.force.quests; if (!Array.isArray(save.carsSeen)) save.carsSeen = Array.from({ length: q.cars || 0 }, (_, i) => i); return save.carsSeen; };
   Base.getOff = (side = 1) => { const r = Base.riding; if (!r) return; Base.riding = null; lenaBody.collisionResponse = true; if (r.v) { world(r.v.cars[r.i], side * (HW + 0.32), 0); lp.y = 0.08; lenaBody.velocity.set(0, 0, 0); r.v.at = null; r.v.cool = 0.8; for (const k of r.v.cars) k.top.visible = true; } sfx('door'); Base.setCam(); };
   let press = 0, step = 0;
@@ -11117,7 +11214,7 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
     const k = Math.min(1, F.t / 0.8); jet.position.copy(p); jet.rotation.order = 'YXZ'; jet.rotation.set(-Math.asin(Math.max(-1, Math.min(1, tan.y))) * 0.7, a, -da / Math.max(dt, 0.004) * 0.35 * k - ix * 0.35 + (1 - Math.cos(F.roll * Math.PI)) * Math.PI);
     const ox = lp.x, oy = lp.y, oz = lp.z; seat.set(0, 0.42, -0.04).applyEuler(jet.rotation); lp.set(X + p.x + seat.x, p.y + seat.y, p.z + seat.z); lean = jet.rotation.z; lenaBody.velocity.set(0, 0, 0); yaw = a; groundT = 0; followWait = 1; if (F.t > dt * 1.5) { camFocusX += lp.x - ox; camFocusY += lp.y - oy; camFocusZ += lp.z - oz; }
     if (!firstPerson && !overview) { const w = a + Math.PI; camAz += Math.atan2(Math.sin(w - camAz), Math.cos(w - camAz)) * Math.min(1, dt * 2.2); }
-    for (const r of rings) if (!r.got && r.m.visible && Math.hypot(r.m.position.x - p.x, r.m.position.y - p.y, r.m.position.z - p.z) < 0.85) { r.got = true; r.m.material.color.setHex(0x6fff8a); F.n++; tone(500 + F.n * 90, 700 + F.n * 90, 0.2, 'sine', 0.1); sparkle(lp, 0xffe14d, 10); toast(`Ring ${F.n} of 10!`); }
+    for (const r of rings) if (!r.got && r.m.visible && Math.hypot(r.m.position.x - p.x, r.m.position.y - p.y, r.m.position.z - p.z) < 0.85) { r.got = true; r.m.material.color.setHex(0x6fff8a); F.n++; Base.ev('ring'); tone(500 + F.n * 90, 700 + F.n * 90, 0.2, 'sine', 0.1); sparkle(lp, 0xffe14d, 10); toast(`Ring ${F.n} of 10!`); }
     if (s >= 0.985) land();
   };
 
@@ -11129,7 +11226,7 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
     if (on) {
       const top = W.g.children[0].position.y * 4.4 + 0.34 * 4.4 + 0.06, k = Math.min(1, up.t += dt / 1.1), ox = lp.x, oy = lp.y, oz = lp.z; lp.set(X + W.u, 0.1 + (top - 0.1) * k * k * (3 - 2 * k), W.z); lenaBody.velocity.set(0, 0, 0); groundT = 0; camFocusX += lp.x - ox; camFocusY += lp.y - oy; camFocusZ += lp.z - oz;
       if (k >= 1 && !up.said) { up.said = true; toast('You can see EVERYTHING from up here! JUMP to float down', { kind: 'celebrate', dur: 4 }); Force.quest('giant'); }
-      if (k >= 1 && (jumpReq || jumpBuf > 0)) { jumpReq = false; jumpBuf = 0; Base.riding = null; lenaBody.collisionResponse = true; lenaBody.velocity.set(0, 3.4, 0); drift.t = 0.8; drift.x = Math.cos(W.a) * 1.8; drift.z = -Math.sin(W.a) * 1.8; up.float = true; up.cool = 2; up.t = 0; up.said = false; Base.setCam(); sfx('jump'); }
+      if (k >= 1 && (jumpReq || jumpBuf > 0)) { jumpReq = false; jumpBuf = 0; Base.riding = null; lenaBody.collisionResponse = true; lenaBody.velocity.set(0, 3.4, 0); drift.t = 0.8; drift.x = Math.cos(W.a) * 1.8; drift.z = -Math.sin(W.a) * 1.8; up.float = true; Base.ev('float'); up.cool = 2; up.t = 0; up.said = false; Base.setCam(); sfx('jump'); }
     } else if (!Base.riding && up.cool <= 0 && dist(W.u, W.z) < 0.5 && lp.y < 0.5) { Base.riding = { giant: true }; up.t = 0; lenaBody.collisionResponse = false; dropHeld(); sfx('launch'); if (!firstPerson && !overview) { camEl = 0.5; camD = 3.4; } }
     if (up.float) { if (lenaBody.velocity.y < -1.3) lenaBody.velocity.y = -1.3; if (lp.y < 0.15 || groundT > 0) { up.float = false; puff(lp, 0xffffff, 8); } }
   };
@@ -11147,6 +11244,237 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
   };
   for (const b of Base.bodies) if (b.world && !Base.inside) world.removeBody(b);
   for (const f of Base.later) f();
+}
+// ---------- chapters 7 to 10: Cadet Lina, Dinosaur Duty, Rebels Behind the Fire, Pull the Plug! ----------
+{
+  const G = Base.g, X = BASE.x0, lp = lenaBody.position, dist = Base.dist, v3 = (u, y, z) => new THREE.Vector3(X + u, y, z), O = {};
+  const list = (k) => { if (!Array.isArray(save[k])) save[k] = []; return save[k]; }, cheer = (t, dur) => toast(t, { kind: 'celebrate', dur: dur || 3 });
+  const build = (fn, glow) => { const b = partsBuilder(); fn(b); const m = b.mesh(glow ? vcGlow : vcLambert); m.castShadow = !glow; return m; };
+  const down = (m) => m.dyn('⚔️', () => (Base.inside ? null : Base.homeSide ? [X + STAIR.u, 1.9, STAIR.seam] : [Base.door.x, 1.0, 3.95]));
+  const here = (m, icon, get) => m.dyn(icon, () => { if (!Base.inside) return null; const p = get(); return p && [X + p[0], p[1], p[2]]; });
+  const ticks = [], inside = (fn) => ticks.push(fn), first = {};
+  let after = null, chapNow = 0;
+  // every mission below goes through here: markers lead down the stairs first, and what was found is remembered
+  const mission = (chap, key, goal, name, icon, desc, o = {}) => {
+    if (chap !== chapNow) { chapNow = chap; after = null; }
+    defineMission({ chap, key, goal, name, icon, desc, reward: o.reward || 8, finale: o.finale, after: o.after,
+      open() { if (!Q[key]) save[key] = []; if (o.found) Q[key] = list(key).length; if (o.open) o.open(); },
+      markers(m) { down(m); if (o.marks) o.marks(m); }, tick(dt) { if (Base.inside && o.tick) o.tick(dt); }, done: o.done });
+    if (!after) after = first[chap] = key;
+  };
+  const got = (key, i, text) => { if (list(key).includes(i)) return false; list(key).push(i); credit(key); if (text) cheer(text); renderHud(); return true; };
+
+  // ----- things to pick up by walking over them -----
+  const pickups = (key, spots, make, text, icon, r = 0.36) => {
+    const l = spots.map(([u, z, y = 0.16], i) => { const g = make(i); g.position.set(u, y, z); g.visible = false; G.add(g); return { u, z, y, g }; });
+    inside((dt, t) => { const on = isActive(key); l.forEach((s, i) => { const v = on && !list(key).includes(i); if (s.g.visible !== v) s.g.visible = v; if (!v) return; s.g.rotation.y = t * 1.3 + i; s.g.position.y = s.y + Math.sin(t * 2.2 + i) * 0.03; if (!Base.riding && dist(s.u, s.z) < r && lp.y < s.y + 0.5) { sfx('coin'); sparkle(v3(s.u, s.y, s.z), 0xffe9a8, 12); got(key, i, text(list(key).length + 1, i)); } }); });
+    return { found: true, marks(m) { l.forEach((s, i) => here(m, icon, () => (list(key).includes(i) ? null : [s.u, s.y + 0.5, s.z]))); }, l };
+  };
+  // ----- things to slash with the saber -----
+  const slash = (key, spots, make, text, icon, o = {}) => {
+    const l = spots.map(([u, z], i) => { const g = make(i); g.position.set(u, 0, z); g.visible = false; G.add(g); const s = { u, z, g, r: o.r || 0.16, on: () => g.visible, hit() { if (!isActive(key) || list(key).includes(i)) return; sparkBurst(v3(u, 0.3, z)); burst(v3(u, 0.25, z), o.color || 0xffd23f, 14, { size: 0.7, up: 2.6, spread: 2.4 }); sfx('crash'); got(key, i, text(list(key).length + 1, i)); if (o.hit) o.hit(i); } }; Force.solids.push(s); return s; });
+    inside(() => { const on = isActive(key); l.forEach((s, i) => { const v = on && !list(key).includes(i) && (!o.when || o.when()); if (s.g.visible !== v) s.g.visible = v; if (v && !Base.riding) { const d = dist(s.u, s.z); if (d < s.r + 0.06 && lp.y < 0.5) { const a = Math.atan2(lp.x - X - s.u, lp.z - s.z); lp.x = X + s.u + Math.sin(a) * (s.r + 0.06); lp.z = s.z + Math.cos(a) * (s.r + 0.06); } } }); });
+    return { found: true, marks(m) { l.forEach((s, i) => here(m, icon, () => (s.g.visible && !list(key).includes(i) ? [s.u, o.h || 0.8, s.z] : null))); }, l };
+  };
+  // ----- places or friends to visit; in order when o.order is set -----
+  const visits = (key, stops, icon, o = {}) => {
+    const at = stops.map((s) => s.at || (() => [s.u, s.y || 0.9, s.z]));
+    return { found: true, tick() { if (Base.riding && !o.ride) return; const n = list(key).length; stops.forEach((s, i) => { if (list(key).includes(i) || (o.order && i !== n) || (o.when && !o.when())) return; const p = at[i](); if (p && dist(p[0], p[2]) < (s.r || 0.5) && lp.y < 1.2) { sfx(o.sound || 'sparkle'); sparkle(lp, o.color || 0x9fe8ff, 12); if (s.do) s.do(); got(key, i, s.text); } }); },
+      marks(m) { stops.forEach((s, i) => here(m, s.icon || icon, () => (list(key).includes(i) || (o.order && i !== list(key).length) || (o.when && !o.when()) ? null : at[i]()))); } };
+  };
+  // ----- things only the Force can reach -----
+  const pulls = (key, spots, make, text, icon, o = {}) => {
+    const l = spots.map(([u, y, z], i) => { const g = make(i); G.add(g); return Force.addPull({ g, u, y, z, on: () => isActive(key) && !list(key).includes(i) && (!o.when || o.when(i)), get() { sfx('coin'); got(key, i, text(list(key).length + 1, i)); if (o.get) o.get(i); } }); });
+    return { found: true, marks(m) { l.forEach((s, i) => here(m, icon, () => (list(key).includes(i) ? null : [s.u, s.y + 0.36, s.z]))); }, l };
+  };
+  const pole = (u, z, h) => { const m = build((b) => { b.add(bCyl(0.03, 0.04, h, 8), 0x8a5a33, 0, h / 2, 0); b.add(tBox, 0x8a5a33, 0, h, 0, { s: [0.36, 0.03, 0.03] }); }); m.position.set(u, 0, z); G.add(m); return m; };
+
+  // ================= 7. Cadet Lina =================
+  const maskGeo = (i) => build((b) => { if (i === 0) { b.add(new THREE.SphereGeometry(1, 16, 8, 0, 6.283, 0, 1.57), 0x1c1e26, 0, 0, 0, { s: [0.15, 0.16, 0.16] }); b.add(new THREE.CylinderGeometry(0.15, 0.2, 0.09, 18, 1, true), 0x1c1e26, 0, -0.04, 0); b.add(tBox, 0xe23b3b, -0.05, 0.03, 0.15, { s: [0.05, 0.02, 0.02] }); b.add(tBox, 0xe23b3b, 0.05, 0.03, 0.15, { s: [0.05, 0.02, 0.02] }); } else { b.add(tBox, 0x1c1e26, 0, 0, 0, { s: [0.3, 0.34, 0.02] }); b.add(tBox, 0x7a1f24, 0, -0.01, 0.013, { s: [0.26, 0.3, 0.008] }); } });
+  mission(7, 'helmet7', 2, 'Dressed for the Dark Side', '🦹', 'Find the lost mask and the cape. They blew across the camp', { ...pickups('helmet7', [[13.6, 10.7], [1.0, 7.4]], maskGeo, (n, i) => (i ? 'A cape! It goes SWOOSH!' : 'The mask! Hoooo... paaah... It works!'), '🦹'), done() { if (!save.hats.includes('vader')) save.hats.push('vader'); applyHat('vader'); cheer('Hoooo... paaah... DARTH LINA!', 4); sfx('win'); } });
+  // march with the column that goes round the camp
+  let step = 0; const near = () => { let b = null, d = 0.85; for (const s of Base.troops) if (s.loop && s.on()) { const k = dist(s.u, s.z); if (k < d) { d = k; b = s; } } return b; };
+  mission(7, 'march7', 10, 'Left, Right, Left!', '🥁', 'March along with the troopers around the camp for 10 steps', { after: 'helmet7', tick(dt) { if (Base.riding || pace < 0.15 || !near()) return; step += dt; if (step > 0.9) { step = 0; credit('march7'); tone(Q.march7 % 2 ? 190 : 150, 90, 0.12, 'square', 0.08); toast(Q.march7 % 2 ? 'LEFT!' : 'RIGHT!'); renderHud(); } }, marks(m) { here(m, '🥁', () => { let b = null, d = 99; for (const s of Base.troops) if (s.loop && s.on()) { const k = dist(s.u, s.z); if (k < d) { d = k; b = s; } } return b && [b.u, 0.7, b.z]; }); } });
+  // five targets for flying bricks
+  const boards = [[4.9, 8.75], [6.2, 8.9], [7.5, 8.75], [8.8, 8.9], [10.1, 8.75]].map(([u, z], i) => {
+    const m = build((b) => { b.add(tBox, 0x8a5a33, 0, 0.16, -0.02, { s: [0.05, 0.32, 0.04] }); for (let k = 0; k < 4; k++) b.add(bCyl(0.2 - k * 0.05, 0.2 - k * 0.05, 0.03 + k * 0.012, 20), k % 2 ? 0xffffff : 0xd6342c, 0, 0.42, 0, { r: [Math.PI / 2, 0, 0] }); }); m.position.set(u, 0, z); m.rotation.y = Math.PI; m.visible = false; G.add(m);
+    const o = { u, y: 0.4, z, r: 0.27, h: 0.4, bonus: 1.5, m, fall: 0, on: () => isActive('target7') && !list('target7').includes(i), hit() { o.fall = 1; sfx('bonk'); burst(v3(u, 0.4, z), 0xffffff, 10, { size: 0.5 }); got('target7', i, ['BULLSEYE!', 'BONK! Right in the middle!', 'WHAM! The Force is strong!'][i % 3]); } }; Base.targets.push(o); return o;
+  });
+  for (const [i, u] of [5.6, 6.9, 8.2, 9.5].entries()) Force.addBlock(u, 0.075, 7.9, i, 'ammo');
+  inside((dt) => { const on = isActive('target7'); boards.forEach((b, i) => { b.fall = Math.max(0, b.fall - dt); b.m.visible = on && (!list('target7').includes(i) || b.fall > 0.3); b.m.rotation.x = b.fall > 0 ? (1 - b.fall) * 1.5 : 0; }); });
+  mission(7, 'target7', 5, 'Force School', '🎯', 'Pull up bricks with FORCE and THROW them at 5 targets', { after: 'helmet7', found: true, marks(m) { boards.forEach((b) => here(m, '🎯', () => (b.on() ? [b.u, 0.85, b.z] : null))); } });
+  // Vader's washing line
+  const LINE = [[3.5, 1.2, 8.9], [13.9, 1.2, 4.6], [2.9, 1.2, -1.7], [11.7, 1.2, 10.7]];
+  const lines = LINE.map(([u, , z]) => pole(u, z - 0.12, 1.3));
+  inside(() => { const v = currentChapter() === 7; for (const l of lines) if (l.visible !== v) l.visible = v; });
+  mission(7, 'wash7', 4, 'The Dark Laundry', '🧦', 'Vader\'s washing hangs too high. Use the FORCE to pull down 4 things', { after: 'helmet7', ...pulls('wash7', LINE, (i) => build((b) => { if (i === 0) { b.add(tBox, 0x1c1e26, 0, 0, 0, { s: [0.24, 0.26, 0.02] }); } else if (i === 1) { for (const s of [-1, 1]) { b.add(tBox, 0xf07aa0, s * 0.05, 0, 0, { s: [0.06, 0.2, 0.05] }); b.add(tBox, 0xf07aa0, s * 0.05, -0.09, 0.04, { s: [0.06, 0.05, 0.12] }); } } else if (i === 2) { b.add(tBox, 0xffffff, 0, 0.03, 0, { s: [0.24, 0.12, 0.06] }); for (const s of [-1, 1]) b.add(tDot, 0xe4604c, s * 0.06, 0.03, 0.032, { s: [0.03, 0.03, 0.01] }); } else { b.add(tBall, 0xa8734a, 0, 0, 0, { s: [0.09, 0.1, 0.07] }); b.add(tBall, 0xa8734a, 0, 0.12, 0, { s: [0.075, 0.07, 0.065] }); for (const s of [-1, 1]) { b.add(tBall, 0xa8734a, s * 0.06, 0.18, 0, { s: [0.03, 0.03, 0.02] }); b.add(tDot, 0x14100c, s * 0.025, 0.13, 0.06, { s: [0.01, 0.01, 0.01] }); } } }), (n, i) => ['One black cape. And... it has a name tag?', 'PINK SOCKS? Vader wears pink socks?', 'Underpants with red dots! Hihihi!', 'A teddy bear. Oh. Vader has a TEDDY!'][i], '🧦') });
+  // the speeder: steer left and right through the sparks
+  const bike = build((b) => { b.add(tBox, 0xd6342c, 0, 0.1, 0, { s: [0.15, 0.06, 0.46] }); b.add(tCone, 0xf4f5f7, 0, 0.1, 0.32, { r: [Math.PI / 2, 0, 0], s: [0.08, 0.2, 0.03] }); b.add(tBox, 0x7a4a2a, 0, 0.145, -0.05, { s: [0.11, 0.04, 0.18] }); for (const s of [-1, 1]) { b.add(bCyl(0.055, 0.06, 0.3, 10), 0xb9bec8, s * 0.15, 0.1, -0.02, { r: [Math.PI / 2, 0, 0] }); b.add(tDot, 0xffa03a, s * 0.15, 0.1, -0.18, { s: [0.05, 0.05, 0.02] }); b.add(tBox, 0x24262d, s * 0.05, 0.17, 0.2, { s: [0.06, 0.014, 0.014] }); } }); bike.scale.setScalar(1.5); G.add(bike);
+  const BK = { d: 0, t: -1, side: 0, y: 0, vy: 0, cool: 0, u: 15.95, z: 11.3, start: LOOPS.race.near(16.6, 9) };
+  { const s = signSprite('Speeder', '🏍️', BK.u, 0.95, BK.z + 0.25, 0.7); G.add(s); }
+  const sparks = Array.from({ length: 8 }, (_, i) => { const g = build((b) => { b.add(new THREE.OctahedronGeometry(1), 0xffe14d, 0, 0, 0, { s: [0.13, 0.2, 0.13], facet: true }); b.add(new THREE.TorusGeometry(0.34, 0.025, 6, 22), 0xffa03a, 0, 0, 0); }, true); LOOPS.race.at(BK.start + 5 + i * 4.3, O); const x = [0, 0.8, -0.8, 0.5, -0.5, 0.9, -0.9, 0][i]; g.position.set(O.u + Math.cos(O.a) * x, 0.42, O.z - Math.sin(O.a) * x); g.rotation.y = O.a; g.visible = false; G.add(g); return { g, got: false }; });
+  const bikeOff = (msg) => { BK.t = -1; BK.cool = 3; Base.riding = null; lenaBody.collisionResponse = true; for (const s of sparks) s.g.visible = false; Base.put(X + BK.u + 0.1, 0.1, BK.z - 1.1, -1.57); Base.setCam(); cheer(msg); };
+  inside((dt, t) => {
+    BK.cool = Math.max(0, BK.cool - dt);
+    if (BK.t < 0) { bike.position.set(BK.u, 0.03 + Math.sin(t * 2.4) * 0.015, BK.z); bike.rotation.set(0, 0.9, 0); if (!Base.riding && BK.cool <= 0 && dist(BK.u, BK.z) < 0.42 && lp.y < 0.5) { BK.t = 0; BK.d = BK.start; BK.side = BK.y = BK.vy = BK.n = 0; Base.riding = { bike: true }; lenaBody.collisionResponse = false; dropHeld(); for (const s of sparks) { s.got = false; s.g.visible = true; } sfx('launch'); cheer('VROOOM! Steer through the sparks. JUMP hops!'); if (!firstPerson && !overview) { camEl = 0.36; camD = 1.9; } } return; }
+    if (paused) return;
+    BK.t += dt; const v = Math.min(5.4, 1 + BK.t * 2.6); BK.d += v * dt; let ix = input.x + pad.x; if (keys.has('a') || keys.has('arrowleft')) ix -= 1; if (keys.has('d') || keys.has('arrowright')) ix += 1; ix = Math.max(-1, Math.min(1, ix));
+    BK.side += (-ix * 1.15 - BK.side) * Math.min(1, dt * 3.4); if ((jumpReq || jumpBuf > 0) && BK.y <= 0) { BK.vy = 3; sfx('jump'); } jumpReq = false; jumpBuf = 0; BK.vy -= 9 * dt; BK.y = Math.max(0, BK.y + BK.vy * dt); if (BK.y <= 0) BK.vy = 0;
+    LOOPS.race.at(BK.d, O); const u = O.u + Math.cos(O.a) * BK.side, z = O.z - Math.sin(O.a) * BK.side, ox = lp.x, oy = lp.y, oz = lp.z; bike.position.set(u, 0.06 + BK.y, z); bike.rotation.order = 'YXZ'; bike.rotation.set(0, O.a - ix * 0.25, ix * 0.4);
+    lp.set(X + u, 0.3 + BK.y, z); lenaBody.velocity.set(0, 0, 0); groundT = 0; yaw = O.a - ix * 0.25; followWait = 1; if (BK.t > dt * 1.5) { camFocusX += lp.x - ox; camFocusY += lp.y - oy; camFocusZ += lp.z - oz; } if (!firstPerson && !overview) { const w = O.a + Math.PI; camAz += Math.atan2(Math.sin(w - camAz), Math.cos(w - camAz)) * Math.min(1, dt * 3.5); }
+    for (const s of sparks) if (!s.got && Math.hypot(s.g.position.x - u, s.g.position.z - z) < 0.62) { s.got = true; s.g.visible = false; BK.n++; tone(500 + BK.n * 90, 800 + BK.n * 90, 0.16, 'sine', 0.1); sparkle(lp, 0xffe14d, 8); if (isActive('speeder7')) { credit('speeder7'); renderHud(); } toast(`Spark ${BK.n} of 8!`); }
+    if (BK.d - BK.start > LOOPS.race.len - 0.6) { addCoins(2); if (BK.n >= 8) sfx('win'); bikeOff(BK.n >= 8 ? 'PERFECT LAP! All 8 sparks!' : `${BK.n} of 8 sparks. Zoom! Again?`); }
+  });
+  mission(7, 'speeder7', 8, 'Speeder School', '🏍️', 'Hop on the red speeder by the valley and steer through 8 sparks', { after: 'helmet7', marks(m) { here(m, '🏍️', () => (Base.riding && Base.riding.bike ? null : [BK.u, 0.85, BK.z])); } });
+  Base.hear('ring', () => { if (isActive('fly7')) { credit('fly7'); renderHud(); } });
+  mission(7, 'fly7', 6, 'Pilot Test', '🚀', 'Take the red and white starfighter and fly through 6 rings', { after: 'helmet7', marks(m) { here(m, '🚀', () => (Base.riding && Base.riding.fly ? null : [Base.jet.PAD.u, 1.1, Base.jet.PAD.z])); } });
+  Base.hear('pizza', () => { if (isActive('pizza7') && Q.pizza7 === 0) { credit('pizza7'); cheer('One dark side pizza to go! Bring it to Vader'); renderHud(); } });
+  mission(7, 'pizza7', 2, 'Dark Side Pizza', '🍕', 'Vader is hungry! Bake a pizza in the RV kitchen, then bring it to him', { after: 'helmet7', tick() { if (Q.pizza7 === 1 && !Base.riding && dist(Base.vader.position.x, Base.vader.position.z) < 0.6) { sfx('eat'); credit('pizza7'); Base.vaderSay.say('Mmm. Hoooo... paaah... MMM!', 4); cheer('Vader loves it. He ate it THROUGH the mask!'); renderHud(); } }, marks(m) { here(m, '🍕', () => { if (Q.pizza7 >= 1) return [Base.vader.position.x, 1.0, Base.vader.position.z]; const c = Base.rv.cars[2]; return [c.u, Base.riding ? 0.95 : 1.8, c.z]; }); } });
+  // ----- the duel: hop over his swing, then slash while he catches his breath -----
+  const D7 = { st: 'rest', t: 0, u: 7.4, z: 4.95, a: 0, spin: 0 }, sweep = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.85, 36), new THREE.MeshBasicMaterial({ color: 0xff4030, transparent: true, opacity: 0.5, depthWrite: false })); sweep.rotation.x = -Math.PI / 2; sweep.position.y = 0.05; sweep.visible = false; G.add(sweep);
+  const dueling = () => isActive('duel7') && Base.vaderHold;
+  Force.solids.push({ get u() { return D7.u; }, get z() { return D7.z; }, r: 0.2, on: () => dueling(), hit() {
+    if (D7.st === 'puff') { D7.st = 'ouch'; D7.t = 1.1; credit('duel7'); sfx('bonk'); shakeAmp = 0.015; shakeT = 0.25; burst(v3(D7.u, 0.35, D7.z), 0xff5a4a, 14, { size: 0.6, up: 2.6 }); Base.vaderSay.say(['Ow! My cape!', 'Lucky hit! Hoooo...', 'Not the helmet!', 'You are good... paaah!'][Math.min(3, Q.duel7 - 1)] || 'Ow!', 2); cheer(`HIT! ${Math.min(4, Q.duel7)} of 4`); renderHud(); if (missionDone.has('duel7') || Q.duel7 >= 4) { D7.st = 'end'; } }
+    else if (D7.st !== 'ouch' && D7.st !== 'end') { sparkBurst(v3(D7.u, 0.35, D7.z)); sfx('spark'); const a = Math.atan2(lp.x - X - D7.u, lp.z - D7.z); drift.t = 0.25; drift.x = Math.sin(a) * 0.7; drift.z = Math.cos(a) * 0.7; toast('CLASH! Wait until he puffs'); }
+  } });
+  inside((dt, t) => {
+    const V = Base.vader, on = isActive('duel7'); Base.vaderHold = on; sweep.visible = on && D7.st === 'swing'; Base.beata.away = Base.beata.away || on;
+    if (!on) { D7.st = 'rest'; D7.t = 0; return; }
+    V.visible = true; const d = dist(D7.u, D7.z), want = Math.atan2(lp.x - X - D7.u, lp.z - D7.z); if (paused) return;
+    D7.t -= dt; if (D7.st !== 'puff' && D7.st !== 'hit') D7.a += Math.atan2(Math.sin(want - D7.a), Math.cos(want - D7.a)) * Math.min(1, dt * 5);
+    if (D7.st === 'rest') { if (d < 2.4) { D7.st = 'walk'; D7.t = 1.8; Base.vaderSay.say('Show me your best, cadet!', 2.6); toast('JUMP over his red swing. Slash when he puffs!', { kind: 'celebrate', dur: 5 }); } }
+    else if (D7.st === 'walk') { if (d > 0.62 && d < 4) { D7.u += Math.sin(want) * 0.55 * dt; D7.z += Math.cos(want) * 0.55 * dt; D7.u = Math.max(6.2, Math.min(8.6, D7.u)); D7.z = Math.max(4.1, Math.min(6.1, D7.z)); } if (D7.t <= 0 && d < 1.6) { D7.st = 'swing'; D7.t = 1.05; tone(120, 260, 0.9, 'sawtooth', 0.07); } }
+    else if (D7.st === 'swing') { sweep.material.opacity = 0.25 + (1.05 - D7.t) * 0.5; if (D7.t <= 0) { D7.st = 'hit'; D7.t = 0.4; sfx('force'); noise(0.3, 0.1); if (d < 0.88 && lp.y < 0.2) { lenaBody.velocity.y = 3.4; drift.t = 0.35; drift.x = Math.sin(want) * 1.0; drift.z = Math.cos(want) * 1.0; sfx('boing'); linaMood('surprised'); toast('WHOOSH! Jump over it next time'); } } }
+    else if (D7.st === 'hit') { if (D7.t <= 0) { D7.st = 'puff'; D7.t = 3.2; Base.vaderSay.say('Hoooo... paaah... wait... paaah...', 3); toast('He is out of breath. SLASH him now!'); } }
+    else if (D7.st === 'puff' || D7.st === 'ouch') { if (D7.t <= 0) { D7.st = 'walk'; D7.t = 1.2 + Math.random(); } }
+    D7.spin = D7.st === 'hit' ? (0.4 - D7.t) / 0.4 * Math.PI * 2 : 0; V.userData.anim(t * (D7.st === 'puff' ? 4 : 1)); V.position.set(D7.u, D7.st === 'walk' ? Math.abs(Math.sin(t * 8)) * 0.02 : 0, D7.z); V.rotation.set(D7.st === 'puff' ? 0.28 + Math.sin(t * 6) * 0.05 : D7.st === 'ouch' ? -0.25 : 0, D7.a + D7.spin, D7.st === 'ouch' ? Math.sin(t * 30) * 0.08 : 0); sweep.position.set(D7.u, 0.05, D7.z); Base.vaderSay.tick(dt, D7.u, 0.82, D7.z);
+    if (d < 0.24) { lp.x = X + D7.u + Math.sin(want) * 0.24; lp.z = D7.z + Math.cos(want) * 0.24; }
+  });
+  mission(7, 'duel7', 4, 'The Cape Duel', '⚔️', 'Duel Vader! JUMP over his swing, then slash when he is out of breath', { reward: 25, finale: true, after: 'helmet7', marks(m) { here(m, '⚔️', () => (D7.st === 'puff' || dist(D7.u, D7.z) > 2 ? [D7.u, 1.0, D7.z] : null)); } });
+
+  // ================= 8. Dinosaur Duty =================
+  const NEST = { u: 26.8, z: 10 }; { const m = build((b) => { for (let i = 0; i < 26; i++) { const a = i * 0.483; b.add(bCyl(0.05, 0.05, 0.7, 6), i % 2 ? 0x9c6a3e : 0xc9a463, Math.cos(a) * 0.72, 0.08 + (i % 3) * 0.06, Math.sin(a) * 0.72, { r: [0, -a + 0.3, Math.PI / 2 + 0.1] }); } b.add(bCyl(0.7, 0.7, 0.05, 20), 0xd8b878, 0, 0.03, 0); }); m.position.set(NEST.u, 0, NEST.z); G.add(m); }
+  const eggM = (i) => build((b) => { b.add(tBall, [0xf3e6c8, 0xffc9a0, 0xcfe8b8][i % 3], 0, 0.04, 0, { s: [0.12, 0.165, 0.12] }); for (let k = 0; k < 6; k++) b.add(tDot, [0x8fbf6a, 0xe8823a, 0x5aaeee][i % 3], Math.cos(k * 1.7) * 0.1, 0.02 + (k % 3) * 0.05, Math.sin(k * 1.7) * 0.1, { s: [0.028, 0.028, 0.028] }); });
+  mission(8, 'eggs8', 6, 'Egg Hunt', '🥚', 'Six dinosaur eggs rolled away in the valley. Find them all!', pickups('eggs8', [[18.2, 1.6], [20.4, 11.3], [29.4, 3.4], [17.7, 8.4], [27.9, -4.0], [24.4, 11.6]], eggM, (n) => (n < 6 ? `Egg ${n} of 6. Careful, it wiggles!` : 'All 6 eggs are safe!'), '🥚'));
+  // babies that follow her home
+  const babies = [[19.4, -0.6], [29.1, 0.5], [21.4, 11.9]].map(([u, z], i) => { const g = makeOrangeDino(); g.scale.setScalar(0.62); g.visible = false; G.add(g); return { g, u, z, hu: u, hz: z, st: 0, a: i * 2 }; });
+  inside((dt, t) => { const on = isActive('babies8'), dn = missionDone.has('babies8'); babies.forEach((b, i) => {
+    b.g.visible = on || dn; if (!b.g.visible) { b.st = 0; b.u = b.hu; b.z = b.hz; return; } if (dn || list('babies8').includes(i)) b.st = 2; let go = 0;
+    if (b.st === 0 && !Base.riding && dist(b.u, b.z) < 0.5) { b.st = 1; tone(700, 1100, 0.2, 'sine', 0.1); cheer('MEEP! It follows you. Bring it to the nest!'); }
+    if (b.st === 1) { const du = lp.x - X - b.u, dz = lp.z - b.z, d = Math.hypot(du, dz), gap = 0.4 + i * 0.26; if (d > 5) { b.st = 0; b.u = b.hu; b.z = b.hz; } else if (d > gap) { const v = Math.min(1.7, d * 1.8) * dt; b.u += du / d * v; b.z += dz / d * v; b.a = Math.atan2(du, dz); go = 1; } if (Math.hypot(b.u - NEST.u, b.z - NEST.z) < 1.1) { b.st = 2; sfx('sparkle'); got('babies8', i, 'Safe in the nest! MEEP MEEP!'); } }
+    if (b.st === 2) { const a = i * 2.1 + t * 0.4, x = NEST.u + Math.cos(a) * 0.36, y = NEST.z + Math.sin(a) * 0.36; b.u += (x - b.u) * Math.min(1, dt * 3); b.z += (y - b.z) * Math.min(1, dt * 3); b.a = -a; go = 0.5; }
+    b.g.position.set(b.u, go ? Math.abs(Math.sin(t * 9 + i)) * 0.04 : 0, b.z); b.g.rotation.y = b.a; b.g.userData.anim(t, !!go); }); });
+  mission(8, 'babies8', 3, 'Follow the Tortoise', '🐣', 'Find 3 lost baby dinos. They follow you: lead them to the big nest', { after: 'eggs8', found: true, marks(m) { babies.forEach((b, i) => here(m, '🐣', () => (b.st === 0 && !list('babies8').includes(i) ? [b.u, 0.8, b.z] : null))); here(m, '🪺', () => (babies.some((b) => b.st === 1) ? [NEST.u, 1.1, NEST.z] : null)); } });
+  const LEAF = [[18.9, 1.25, 9.9], [22.3, 1.25, 11.2], [27.6, 1.25, 12.2], [18.5, 1.25, 3.4], [29.4, 1.25, 7.0]], stems = LEAF.map(([u, y, z]) => { const m = build((b) => { b.add(bCyl(0.05, 0.08, y - 0.1, 8), 0x8a5a33, 0, (y - 0.1) / 2, 0); }); m.position.set(u, 0, z - 0.14); G.add(m); return m; });
+  mission(8, 'leaves8', 5, 'Lunch for Long Necks', '🌿', 'The long necks are hungry! Pull 5 juicy leaves down with the FORCE', { after: 'eggs8', ...pulls('leaves8', LEAF, () => build((b) => { for (let i = 0; i < 6; i++) { const a = i * 1.05; b.add(tBall, i % 2 ? 0x7dd05a : 0x57b84f, Math.cos(a) * 0.13, 0, Math.sin(a) * 0.13, { r: [0, -a, 0.35], s: [0.15, 0.016, 0.06] }); } b.add(tBall, 0xffd23f, 0, 0, 0, { s: [0.05, 0.05, 0.05] }); }), (n) => (n < 5 ? `Munch munch! ${n} of 5` : 'BUUURP! That is dinosaur for thank you!'), '🌿', { get() { setTimeout(() => sfx('eat'), 300); addCoins(1); } }) });
+  // ride the big stegosaurus
+  const SG = { on: false, t: 0, cool: 0 };
+  inside((dt) => {
+    const s = Base.stegos[0].g; SG.cool = Math.max(0, SG.cool - dt); const u = s.position.x, z = s.position.z;
+    if (!SG.on) { if (!Base.riding && SG.cool <= 0 && dist(u, z) < 1.3 && lp.y < 1 && (isActive('stego8') || missionDone.has('stego8'))) { SG.on = true; SG.t = 0; Base.riding = { stego: true }; lenaBody.collisionResponse = false; dropHeld(); sfx('boing'); cheer('Stego taxi! JUMP to hop off'); if (!firstPerson && !overview) { camEl = 0.55; camD = 2.7; } } return; }
+    SG.t += dt; const ox = lp.x, oy = lp.y, oz = lp.z, k = Math.min(1, SG.t * 2), a = s.rotation.y; lp.set(X + u + Math.sin(a) * 1.3, 0.3 + k * 1.15, z + Math.cos(a) * 1.3); lenaBody.velocity.set(0, 0, 0); groundT = 0; if (!lookId && pace < 0.1) yaw = a; camFocusX += lp.x - ox; camFocusY += lp.y - oy; camFocusZ += lp.z - oz;
+    if (isActive('stego8') && SG.t > 1) { SG.t -= 1; SG.t = Math.max(SG.t, 0.6); credit('stego8'); if (Q.stego8 % 4 === 0) toast(['Stomp, stomp, stomp!', 'What a view!', 'Good girl, Steggy!'][(Q.stego8 / 4) % 3]); renderHud(); }
+    if (jumpReq || jumpBuf > 0) { jumpReq = false; jumpBuf = 0; SG.on = false; SG.cool = 2; Base.riding = null; lenaBody.collisionResponse = true; lenaBody.velocity.set(0, 2.6, 0); drift.t = 0.45; drift.x = Math.cos(a) * 1.8; drift.z = -Math.sin(a) * 1.8; Base.setCam(); sfx('jump'); }
+  });
+  mission(8, 'stego8', 12, 'Stego Taxi', '🦕', 'Climb on the big green stegosaurus and ride along for a while', { after: 'eggs8', marks(m) { here(m, '🦕', () => (SG.on ? null : [Base.stegos[0].g.position.x, 2.4, Base.stegos[0].g.position.z])); } });
+  // footprints: only the next one glows
+  const TRACK = [[17.4, 0.6], [18.6, -1.0], [20.3, -2.6], [22.4, -4.2], [24.6, -4.6], [26.8, -4.2], [28.6, -2.4], [29.3, -0.4]], prints = TRACK.map(([u, z], i) => { const n = TRACK[i + 1] || [u + 0.5, z + 1], g = build((b) => { b.add(bCyl(0.3, 0.3, 0.012, 16), 0x4a3a2c, 0, 0.012, 0, { s: [1, 1, 0.8] }); for (const k of [-1, 0, 1]) b.add(tBall, 0x4a3a2c, k * 0.2, 0.012, 0.36, { s: [0.09, 0.008, 0.2], r: [0, k * 0.4, 0] }); }); g.position.set(u, 0, z); g.rotation.y = Math.atan2(n[0] - u, n[1] - z); G.add(g); return g; });
+  inside(() => { const v = isActive('tracks8'); prints.forEach((p, i) => { p.visible = v && i <= list('tracks8').length; }); });
+  mission(8, 'tracks8', 8, 'Footprint Detective', '👣', 'Follow the giant footprints. Who walks around at night?', { after: 'eggs8', ...visits('tracks8', TRACK.map(([u, z], i) => ({ u, z, r: 0.5, text: ['A footprint! As big as a bathtub!', null, 'It goes on...', null, 'Sniff sniff. Smells like fish.', null, 'And a crumb of brick?', 'The SPINOSAURUS! He walks at night. His tooth hurts!'][i] })), '👣', { order: true, sound: 'step' }) });
+  Base.hear('egg', () => { if (isActive('hatch8')) { credit('hatch8'); if (Base.pup.on && Q.hatch8 < 3) credit('hatch8', 3 - Q.hatch8); renderHud(); } });
+  mission(8, 'hatch8', 3, 'Knock Knock, Egg', '🐾', 'Go to the egg lab in the dinosaur RV and nudge the warm eggs', { after: 'eggs8', marks(m) { here(m, '🐾', () => { const c = Base.rv.cars[3]; return [c.u, Base.riding ? 0.95 : 1.8, c.z]; }); } });
+  mission(8, 'vines8', 5, 'Snip, Snip, Free!', '🪢', 'The Empire tied up the jungle with ropes. Slash 5 knots with your SABER', { after: 'eggs8', ...slash('vines8', [[18.1, 11.8], [20.6, -1.1], [25.3, 11.7], [29.3, 8.6], [17.8, 5.6]], () => build((b) => { b.add(bCyl(0.1, 0.13, 0.55, 8), 0x8a5a33, 0, 0.27, 0); for (let i = 0; i < 4; i++) b.add(new THREE.TorusGeometry(0.15, 0.03, 6, 14), i % 2 ? 0xd9a93c : 0xc48a2c, 0, 0.14 + i * 0.09, 0, { r: [Math.PI / 2 + (i % 2 ? 0.25 : -0.25), 0, 0] }); b.add(tBox, 0xd6342c, 0, 0.6, 0, { s: [0.18, 0.12, 0.02] }); }), (n) => (n < 5 ? `SNIP! ${n} of 5 ropes` : 'SNIP! The whole jungle can stretch again!'), '🪢', { color: 0xd9a93c }) });
+  // ----- the toothache: pull the bricks out while his mouth is open -----
+  const TH = { st: 'open', t: 3, u: 24, z: -3.7, sink: 0 }; let warned = 0; const TOOTH = [[23.62, 1.2, 0.5], [24.0, 1.32, 0.66], [24.38, 1.2, 0.5]];
+  Base.bigSpino.hold = null;
+  const holdSpino = (g, dt, t) => { const s = Base.bigSpino; TH.sink += (2.35 - TH.sink) * Math.min(1, dt * 1.4); s.u += (TH.u - s.u) * Math.min(1, dt * 1.2); s.z += (TH.z - s.z) * Math.min(1, dt * 1.2); g.rotation.y += Math.atan2(Math.sin(-g.rotation.y), Math.cos(-g.rotation.y)) * Math.min(1, dt * 1.4); g.position.set(s.u, -TH.sink + Math.sin(t * 1.4) * 0.03, s.z); g.rotation.z = TH.st === 'roar' ? Math.sin(t * 22) * 0.03 : 0; g.children[1].rotation.set(0.42 + (TH.st === 'roar' ? -0.35 : 0), 0, 0); };
+  inside((dt) => {
+    const on = isActive('tooth8'); Base.bigSpino.hold = on ? holdSpino : null; if (!on) { TH.sink = 0; return; } if (paused || dist(24, 0.9) > 4.5) return; TH.t -= dt;
+    if (TH.st === 'open' && TH.t <= 0) { TH.st = 'warn'; TH.t = 1.0; toast(warned++ < 3 ? 'He breathes in... step back!' : 'Uh oh...'); tone(80, 200, 0.9, 'sawtooth', 0.08); }
+    else if (TH.st === 'warn' && TH.t <= 0) { TH.st = 'roar'; TH.t = 1.5; sfx('roar'); shakeAmp = 0.03; shakeT = 1.2; if (dist(24, 0.6) < 2.6 && !Base.riding) { drift.t = 0.8; drift.x = (lp.x - X - 24) * 0.6; drift.z = 2.4; lenaBody.velocity.y = 2; linaMood('surprised'); } }
+    else if (TH.st === 'roar' && TH.t <= 0) { TH.st = 'open'; TH.t = 5; toast('His mouth is open. FORCE the bricks out!'); }
+  });
+  mission(8, 'tooth8', 3, 'The Tortoise Dentist', '🦷', 'Bricks are stuck in the spinosaurus\' teeth! Pull out 3 with the FORCE', { reward: 25, finale: true, after: 'tracks8', ...pulls('tooth8', TOOTH, (i) => build((b) => { brickOn(b, [0xd6342c, 0x3c8ed8, 0xf0b429][i], 0, -0.06, 0, 0.2, 0.13, 0.2); }), (n) => ['', 'POP! One brick out!', 'POP! He says: aaaah!', 'POP! All gone! He wags his TAIL!'][n], '🦷', { when: () => TH.st === 'open' }), done() { Base.bigSpino.hold = null; sfx('win'); } });
+
+  // ================= 9. Rebels Behind the Fire =================
+  const mast = () => { const g = new THREE.Group(); g.add(build((b) => { b.add(bCyl(0.03, 0.05, 1.1, 8), 0xb9bec8, 0, 0.55, 0); b.add(new THREE.SphereGeometry(0.22, 14, 5, 0, 6.283, 0, 1.1), 0xf4f5f7, 0, 1.1, 0.03, { r: [2.2, 0, 0] }); b.add(tBox, 0xef8a3a, 0, 0.12, 0, { s: [0.3, 0.24, 0.22] }); })); g.add(build((b) => { b.add(tDot, 0xff4b3a, 0, 1.2, 0, { s: [0.05, 0.05, 0.05] }); }, true)); return g; };
+  const MASTS = [[-2.6, 12.4], [14.6, -1.6], [16.2, 16.0], [30.0, -4.2]].map(([u, z]) => { const g = mast(); g.position.set(u, 0, z); G.add(g); return g; });
+  inside(() => { const v = currentChapter() >= 9; for (const m of MASTS) if (m.visible !== v) m.visible = v; });
+  mission(9, 'radio9', 4, 'Secret Radio', '📡', 'Find the 4 rebel radios. Each one whispers a bit of the message', visits('radio9', [{ u: -2.6, z: 12.4, r: 0.55, text: 'Bzzt: "WE ARE..."' }, { u: 14.6, z: -1.6, r: 0.55, text: 'Bzzt: "...BEHIND THE..."' }, { u: 16.2, z: 16.0, r: 0.55, text: 'Bzzt: "...FIRE. BRING..."' }, { u: 30.0, z: -4.2, r: 0.55, text: 'Bzzt: "...SNACKS. MEOW."' }].map((s) => ({ ...s, y: 1.6 })), '📡', { sound: 'beep' }));
+  // three water valves put the fire out
+  const V9 = [[8.6, -11.5], [12, -11.7], [15.4, -11.5]];
+  mission(9, 'fire9', 3, 'Cool the Volcano', '💧', 'Slash the 3 blue water barrels by the big fire. Mind the train!', { after: 'radio9', ...slash('fire9', V9, () => build((b) => { b.add(bCyl(0.17, 0.17, 0.42, 14), 0x3c8ed8, 0, 0.21, 0); for (const y of [0.08, 0.34]) b.add(new THREE.TorusGeometry(0.175, 0.016, 6, 18), 0xf4f5f7, 0, y, 0, { r: [Math.PI / 2, 0, 0] }); b.add(tBall, 0x9fe4ff, 0, 0.21, 0.17, { s: [0.05, 0.07, 0.02] }); }), (n) => (n < 3 ? `SPLASH! ${n} of 3` : 'PSSSHHH! The fire is out!'), '💧', { color: 0x6fd0ff, r: 0.2, hit(i) { for (let k = 0; k < 3; k++) setTimeout(() => puff(v3(V9[i][0] + k * 0.3, 0.8, -12.8), 0xffffff, 10), k * 160); noise(1.2, 0.12); } }) });
+  // the rebels: old friends in brave helmets
+  const rebels = new THREE.Group(); { const m = build((b) => {
+    const helm = (x, y, z, s) => { b.add(new THREE.SphereGeometry(1, 14, 7, 0, 6.283, 0, 1.57), 0xf4f6f8, x, y, z, { s: [s, s, s] }); b.add(tBox, 0xd6342c, x, y + s * 0.8, z, { s: [s * 0.4, s * 0.4, s * 1.5] }); b.add(tBall, 0xf0a030, x, y + s * 0.4, z + s * 0.75, { s: [s * 0.7, s * 0.25, s * 0.3] }); };
+    b.add(tBall, 0xb07a3a, 0, 0.13, 0, { s: [0.13, 0.11, 0.16] }); b.add(tBall, 0xe2c27a, 0, 0.18, 0.18, { s: [0.065, 0.065, 0.065] }); for (const s of [-1, 1]) { b.add(tDot, 0x14100c, s * 0.03, 0.19, 0.24, { s: [0.01, 0.013, 0.008] }); for (const k of [-0.09, 0.09]) b.add(tBox, 0xe2c27a, s * 0.1, 0.03, k, { s: [0.05, 0.06, 0.06] }); } helm(0, 0.205, 0.17, 0.072);
+    for (const [x, c] of [[-0.5, 0xe0a04a], [0.5, 0x8d949e]]) { b.add(tBall, c, x, 0.13, 0, { s: [0.09, 0.13, 0.08] }); b.add(tBall, c, x, 0.3, 0.02, { s: [0.075, 0.07, 0.07] }); for (const s of [-1, 1]) { b.add(tCone, c, x + s * 0.045, 0.37, 0.02, { s: [0.022, 0.05, 0.022] }); b.add(tDot, 0x2f7a3a, x + s * 0.028, 0.31, 0.085, { s: [0.012, 0.015, 0.008] }); } b.add(tTube, c, x, 0.15, -0.1, { r: [0.6, 0, 0], s: [0.016, 0.22, 0.016] }); helm(x, 0.33, 0.015, 0.07); }
+    b.add(tBall, 0x5c9a48, 1.05, 0.26, 0, { s: [0.12, 0.15, 0.17] }); b.add(tBall, 0x5c9a48, 1.05, 0.46, 0.1, { s: [0.09, 0.08, 0.13] }); for (const s of [-1, 1]) { b.add(tBox, 0x4a8038, 1.05 + s * 0.07, 0.07, 0.02, { s: [0.06, 0.14, 0.12] }); b.add(tDot, 0xffffff, 1.05 + s * 0.06, 0.49, 0.17, { s: [0.018, 0.02, 0.014] }); } helm(1.05, 0.5, 0.06, 0.085);
+    b.add(tBox, 0x8a5a33, -1.1, 0.13, 0, { s: [0.4, 0.26, 0.3] }); b.add(tBox, 0xef8a3a, -1.1, 0.8, 0, { s: [0.5, 0.3, 0.02] }); b.add(tTube, 0x8a5a33, -1.35, 0.5, 0, { s: [0.015, 1.0, 0.015] }); }); rebels.add(m); rebels.position.set(12, 0, -11.75); G.add(rebels); }
+  inside((dt, t) => { const v = missionDone.has('fire9') && !isActive('escape9'); if (rebels.visible !== v) rebels.visible = v; rebels.position.y = Math.abs(Math.sin(t * 3)) * 0.02; Base.fire += ((missionDone.has('fire9') ? 0.06 : 1) - Base.fire) * Math.min(1, dt * 0.8); });
+  mission(9, 'meet9', 1, 'Who Goes There?', '🐱', 'The fire is out. Walk up to the hiding place and meet the rebels', { after: 'fire9', ...visits('meet9', [{ u: 12, z: -11.4, r: 0.75, y: 1.1, do() { setTimeout(() => say([['strawberry', 'Password? Oh! LINA! It is me, Strawberry! And Tony, and Joey, and Rexy!'], ['lina', 'YOU are the rebels? In my basement?'], ['strawberry', 'We followed you down, and it got so BIG in here. Somebody had to stop the Empire.'], ['strawberry', 'Will you help us? We need a spy. A round one.']]), 500); } }], '🐱') });
+  mission(9, 'spy9', 3, 'Secret Messages', '💌', 'Bring the rebel message to 3 friends, one after the other', { after: 'meet9', ...visits('spy9', [{ at: () => [Base.gablin.u, 1.0, Base.gablin.z], r: 0.75, text: 'Gablin ate the letter. That means YES!' }, { u: 10.1, z: 10.9, r: 0.75, y: 1.3, text: 'DJ droid drops a beat: BOOM, chk, REBEL!' }, { u: NEST.u, z: NEST.z, r: 1.3, y: 1.1, text: 'The baby dinos read it. MEEP! They are in!' }], '💌', { order: true, sound: 'page' }) });
+  Base.hear('cargo', () => { if (isActive('cargo9') && Q.cargo9 === 0) { credit('cargo9'); cheer('Shh! You took a crate of bolts. Bring it to the rebels!'); renderHud(); } });
+  mission(9, 'cargo9', 2, 'The Train Trick', '📦', 'Sneak a crate out of the train\'s cargo car and bring it to the rebels', { after: 'meet9', tick() { if (Q.cargo9 === 1 && !Base.riding && dist(12, -11.4) < 0.9) { credit('cargo9'); sfx('win'); cheer('Bolts for the rebels! Tony is building something...'); renderHud(); } }, marks(m) { here(m, '📦', () => { if (Q.cargo9 >= 1) return [12, 1.2, -11.6]; const c = Base.train.cars[3]; return [c.u, Base.riding ? 0.95 : 1.9, c.z]; }); } });
+  // tickle the giant's ankles
+  const GW = Base.giants[0]; let tick9 = 0;
+  Force.solids.push({ get u() { return GW.u; }, get z() { return GW.z; }, r: 0.75, on: () => isActive('giant9') && tick9 <= 0, hit() { tick9 = 1.6; credit('giant9'); sparkBurst(v3(GW.u, 0.4, GW.z)); sfx('bonk'); [500, 640, 560, 720].forEach((f, i) => setTimeout(() => tone(f * 0.5, f * 0.6, 0.12, 'square', 0.05), i * 110)); cheer(Q.giant9 < 4 ? `Hihi! It tickles! ${Q.giant9} of 4` : 'HAHAHA! The giant laughs so hard, it forgets its orders!'); renderHud(); } });
+  inside((dt, t) => { tick9 = Math.max(0, tick9 - dt); if (tick9 > 0) { GW.g.position.y = Math.abs(Math.sin(t * 14)) * 0.25; GW.g.rotation.z = Math.sin(t * 20) * 0.05; } else GW.g.rotation.z = 0; });
+  mission(9, 'giant9', 4, 'Tickle the Giant', '🦶', 'Slash at the feet of the giant grey walker. Even giants are ticklish!', { after: 'meet9', marks(m) { here(m, '🦶', () => [GW.u, 1.4, GW.z]); } });
+  Base.hear('float', () => { if (isActive('sky9')) { credit('sky9'); cheer('WHEEE! From up there you saw the BIG PLUG in the south!'); renderHud(); } });
+  mission(9, 'sky9', 1, 'Spy in the Sky', '🔭', 'Stand in the light under the giant yellow walker. Look around, then JUMP', { after: 'meet9', marks(m) { here(m, '🔭', () => (Base.riding ? null : [Base.giants[1].u, 1.3, Base.giants[1].z])); } });
+  // ----- Aunt Beata has tidied up the rebels -----
+  const NAMES = ['Tony is out! Meow!', 'Joey is out! Meow meow!', 'Rexy is out! ROAR, says the helmet!', 'Oh. This box is full of socks.', 'STRAWBERRY! You found her!'];
+  mission(9, 'escape9', 5, 'The Great Toy Escape', '🧺', 'Aunt Beata tidied up the rebels! Slash open 5 boxes. FREEZE if she looks', { reward: 25, finale: true, after: 'meet9', ...slash('escape9', [[3.2, 6.2], [9.9, 4.3], [11.9, 7.5], [6.2, 7.6], [12.9, 5.6]], (i) => build((b) => { const c = [0x3c8ed8, 0xd6342c, 0x3f9d45, 0xf0b429, 0x9a6bd0][i]; b.add(tBox, c, 0, 0.19, 0, { s: [0.42, 0.38, 0.32] }); b.add(tBox, 0xffffff, 0, 0.4, 0, { s: [0.46, 0.05, 0.36] }); b.add(tBox, 0xffffff, 0, 0.2, 0.165, { s: [0.2, 0.1, 0.01] }); for (const x of [-0.1, 0.1]) b.add(bCyl(0.03, 0.03, 0.02, 10), 0x14161b, x, 0.33, 0.165, { r: [Math.PI / 2, 0, 0] }); }), (n) => NAMES[n - 1], '🧺', { color: 0xffffff, r: 0.26, h: 0.95, hit() { sfx('pop'); Base.beata.grace = Math.min(Base.beata.grace, 1.5); if (Math.random() < 0.6) Base.beata.say.say('Did I hear a box?', 2.4); } }), open() { cheer('Oh no! Aunt Beata tidied up ALL the rebels!', 4); } });
+
+  // ================= 10. Pull the Plug! =================
+  const PL = { u: 8.2, z: 19.25 };
+  const plug = new THREE.Group(), stand = build((b) => { b.add(bCyl(0.95, 1.05, 0.12, 30), LEGO.dark, 0, 0.06, 0); for (let i = 0; i < 12; i++) b.add(tBox, i % 2 ? LEGO.yellow : LEGO.black, Math.cos(i * 0.524) * 0.9, 0.125, Math.sin(i * 0.524) * 0.9, { r: [0, -i * 0.524, 0], s: [0.14, 0.012, 0.2] }); b.add(bCyl(0.55, 0.6, 0.1, 24), 0xf4f5f7, 0, 0.14, 0); }); stand.position.set(PL.u, 0, PL.z); G.add(stand);
+  plug.add(build((b) => { b.add(bCyl(0.42, 0.5, 0.9, 20), 0xf4f5f7, 0, 0.75, 0); b.add(bCyl(0.3, 0.42, 0.35, 20), 0xd9dde2, 0, 1.36, 0); for (let i = 0; i < 9; i++) b.add(bCyl(0.13 - i * 0.004, 0.13 - i * 0.004, 0.16, 10), i % 2 ? 0x24262d : 0x3b4049, i * i * 0.035, 1.6 + i * 0.13 - i * i * 0.004, 0, { r: [0, 0, -i * 0.14] }); for (const s of [-1, 1]) b.add(bCyl(0.07, 0.07, 0.4, 10), 0xffd23f, s * 0.18, 0.2, 0); }), build((b) => { b.add(new THREE.TorusGeometry(0.47, 0.03, 8, 30), 0xff5a2c, 0, 0.55, 0, { r: [Math.PI / 2, 0, 0] }); b.add(new THREE.TorusGeometry(0.44, 0.03, 8, 30), 0xff5a2c, 0, 1.0, 0, { r: [Math.PI / 2, 0, 0] }); b.add(tBox, 0xffd23f, 0.02, 0.86, 0.45, { r: [0.03, 0, -0.5], s: [0.07, 0.2, 0.02] }); b.add(tBox, 0xffd23f, -0.02, 0.7, 0.46, { r: [0.03, 0, -0.5], s: [0.07, 0.2, 0.02] }); }, true)); plug.position.set(PL.u, 0, PL.z); G.add(plug);
+  const hole = new THREE.Group(); hole.add(build((b) => { b.add(new THREE.CircleGeometry(0.52, 28), 0x0a0c1a, 0, 0.196, 0, { r: [-Math.PI / 2, 0, 0] }); for (let i = 0; i < 3; i++) b.add(tBox, 0xb98249, 0, 0.22 + i * 0.12, 0.42 - i * 0.02, { s: [0.3, 0.03, 0.03] }); for (const s of [-1, 1]) b.add(tBox, 0x8a5a33, s * 0.16, 0.34, 0.4, { s: [0.03, 0.4, 0.03] }); }), build((b) => { b.add(new THREE.RingGeometry(0.5, 0.56, 30), 0x7fe0ff, 0, 0.2, 0, { r: [-Math.PI / 2, 0, 0] }); }, true)); hole.position.set(PL.u, 0, PL.z); hole.visible = false; G.add(hole); const hs = signSprite('Tunnel: next adventure', '🕳️', PL.u, 1.1, PL.z, 1.1); G.add(hs); hs.visible = false;
+  const plugBody = Base.solid(0.5, 0.7, 0.5, PL.u, 0.7, PL.z);
+  mission(10, 'map10', 4, 'The Torn Map', '🗺️', 'Find the 4 pieces of the map to the weak spot', pickups('map10', [[13.6, 15.4], [-3.2, 10.4], [28.9, -1.0], [9.8, -11.6]], (i) => build((b) => { b.add(tBox, 0xf0dfae, 0, 0.04, 0, { s: [0.26, 0.2, 0.012], r: [0, 0, 0.1 * i] }); b.add(tBox, 0xd6342c, (i % 2 - 0.5) * 0.1, 0.05, 0.008, { s: [0.09, 0.02, 0.004], r: [0, 0, 0.7] }); b.add(tBox, 0x3c8ed8, 0, 0.0, 0.008, { s: [0.18, 0.012, 0.004] }); }), (n) => (n < 4 ? `Map piece ${n} of 4!` : 'The map is whole! X marks the plug!'), '🗺️'));
+  const keyG = () => build((b) => { b.add(new THREE.TorusGeometry(0.07, 0.024, 8, 18), 0xffd23f, 0, 0.1, 0); b.add(tBox, 0xffd23f, 0, -0.04, 0, { s: [0.035, 0.18, 0.03] }); b.add(tBox, 0xffd23f, 0.04, -0.1, 0, { s: [0.06, 0.028, 0.03] }); });
+  const kpole = pole(14.4, 8.0, 1.42), key0 = Force.addPull({ g: (() => { const g = keyG(); G.add(g); return g; })(), u: 14.4, y: 1.25, z: 8.12, on: () => isActive('keys10') && !list('keys10').includes(0), get() { sfx('coin'); got('keys10', 0, 'The guard\'s key! It hung on a pole'); } });
+  inside(() => { kpole.visible = currentChapter() === 10; });
+  Base.hear('star', () => { if (isActive('keys10')) got('keys10', 1, 'A key was hidden in the star car!'); });
+  Base.hear('gab', () => { if (isActive('keys10')) got('keys10', 2, 'BUUURP! Gablin spits out a KEY!'); });
+  mission(10, 'keys10', 3, 'Three Golden Keys', '🗝️', 'One on a high pole, one in the train\'s star car, one inside Gablin. Feed him!', { after: 'map10', found: true, marks(m) { here(m, '🗝️', () => (key0.on() ? [14.4, 1.65, 8.1] : null)); here(m, '🗝️', () => { if (list('keys10').includes(1)) return null; const c = Base.train.cars[4]; return [c.u, Base.riding ? 0.95 : 1.9, c.z]; }); here(m, '🗝️', () => (list('keys10').includes(2) ? null : [Base.gablin.u, 1.0, Base.gablin.z])); } });
+  mission(10, 'cables10', 5, 'Snip the Cables', '✂️', 'Five fat cables feed the Big Plug. Slash them all!', { after: 'map10', ...slash('cables10', [[3.3, 19.1], [5.5, 19.6], [11.0, 19.5], [13.2, 19.0], [15.2, 19.5]], () => { const g = new THREE.Group(); g.add(build((b) => { b.add(tBox, LEGO.dark, 0, 0.12, 0, { s: [0.26, 0.24, 0.26] }); for (let i = 0; i < 7; i++) b.add(bCyl(0.045, 0.045, 0.12, 8), i % 2 ? 0x24262d : 0x3b4049, Math.sin(i * 0.5) * 0.12, 0.28 + i * 0.07, 0, { r: [0, 0, -Math.cos(i * 0.5) * 0.7] }); })); g.add(build((b) => { b.add(tDot, 0xff5a2c, 0, 0.13, 0.135, { s: [0.05, 0.05, 0.02] }); }, true)); return g; }, (n) => (n < 5 ? `SNIP! ZAP! ${n} of 5 cables` : 'SNIP! The plug is getting nervous!'), '✂️', { color: 0xff8a3a }) });
+  Base.hear('toot', () => { if (isActive('toot10')) { credit('toot10'); cheer(['', 'TOOOT! The dinosaurs heard it!', 'TOOOT! The rebels heard it!', 'TOOOT! EVERYBODY is coming!'][Math.min(3, Q.toot10)]); renderHud(); } });
+  mission(10, 'toot10', 3, 'Sound the Alarm', '📯', 'Climb into the train\'s engine and pull the horn 3 times', { after: 'map10', marks(m) { here(m, '📯', () => { const c = Base.train.cars[0]; return [c.u, Base.riding ? 0.95 : 1.9, c.z]; }); } });
+  const plain10 = Base.onTrooper; Base.onTrooper = (s) => { plain10(s); if (isActive('guard10')) { credit('guard10'); toast(`CRASH! ${Math.min(10, Q.guard10)} of 10`); renderHud(); } };
+  mission(10, 'guard10', 10, 'Bowling with Troopers', '🎳', 'The plug guards are marching. Slash 10 troopers to clear the way', { after: 'map10', marks(m) { for (let i = 0; i < 3; i++) here(m, '🎳', () => { const s = Base.troops.filter((k) => k.on() && k.y < 0.2 && k.z > 3.5).sort((a, b) => dist(a.u, a.z) - dist(b.u, b.z))[i]; return s ? [s.u, s.y + 0.5, s.z] : null; }); } });
+  mission(10, 'team10', 5, 'Everybody Together', '🤝', 'Tell all your friends it is time: visit 5 of them', { after: 'map10', ...visits('team10', [{ at: () => [Base.gablin.u, 1.0, Base.gablin.z], r: 0.75, text: 'Gablin: "Cap! Cap! Cap!" He is ready!' }, { u: 12, z: -11.6, y: 1.2, r: 0.9, text: 'Strawberry: "Rebels, helmets on!"' }, { at: () => [Base.stegos[0].g.position.x, 2.3, Base.stegos[0].g.position.z], r: 1.5, text: 'Steggy stomps her feet. That means yes!' }, { at: () => [Base.bigSpino.u, 3, Base.bigSpino.z], r: 2.6, text: 'ROOOAR! Your dental patient is with you!' }, { u: NEST.u, z: NEST.z, y: 1.1, r: 1.3, text: 'The babies: MEEP! They wear pots as helmets!' }], '🤝') });
+  // ----- the last stand: shields, bricks, and one big PULL -----
+  const PY = [[6.7, 18.75], [9.7, 18.75], [8.2, 20.25]], core = { scene: -1, pulled: false };
+  for (const [i, [u, z]] of [[5.2, 18.6], [6.0, 19.9], [10.4, 19.9], [11.6, 18.6], [7.4, 18.5], [9.0, 18.5]].entries()) Force.addBlock(u, 0.075, z, i, 'ammo');
+  const pyl = PY.map(([u, z], i) => { const g = new THREE.Group(); g.add(build((b) => { b.add(bCyl(0.09, 0.14, 0.6, 10), LEGO.dark, 0, 0.3, 0); b.add(bCyl(0.13, 0.13, 0.06, 10), LEGO.yellow, 0, 0.5, 0); })); g.add(build((b) => { b.add(tBall, 0x58d0ff, 0, 0.68, 0, { s: [0.1, 0.1, 0.1] }); }, true)); g.position.set(u, 0, z); G.add(g); const s = { u, z, g, r: 0.15, on: () => isActive('core10') && !list('core10').includes(i), hit() { sparkBurst(v3(u, 0.6, z)); sfx('crash'); burst(v3(u, 0.5, z), 0x58d0ff, 14, { size: 0.7, up: 2.6 }); got('core10', i, list('core10').length < 2 ? `ZAP! Shield tower ${list('core10').length + 1} of 3` : 'The SHIELD is down! Now throw bricks at the plug!'); } }; Force.solids.push(s); return s; });
+  const shield = new THREE.Mesh(new THREE.SphereGeometry(1.15, 24, 12, 0, 6.283, 0, 1.6), new THREE.MeshBasicMaterial({ color: 0x58d0ff, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })); shield.scale.y = 1.75; shield.position.set(PL.u, 0, PL.z); G.add(shield);
+  const n10 = () => list('core10'), towersDown = () => [0, 1, 2].every((i) => n10().includes(i)), bricks = () => n10().filter((i) => i >= 3 && i < 6).length; let hurt = 0;
+  Base.targets.push({ u: PL.u, y: 0.8, z: PL.z, r: 0.62, h: 0.8, bonus: 3, on: () => isActive('core10') && towersDown() && bricks() < 3, hit(p) { if (hurt > 0) return; hurt = 0.8; p.body.velocity.scale(-0.3, p.body.velocity); sfx('bonk'); sfx('crash'); shakeAmp = 0.03; shakeT = 0.4; sparkBurst(v3(PL.u, 1, PL.z)); got('core10', 3 + bricks(), ['CRACK! The plug wobbles!', 'CRRRACK! It is coming loose!', 'It is LOOSE! Use the FORCE and PULL!'][bricks()]); if (bricks() >= 3 && hold.p) dropHeld(); } });
+  Force.addPull({ first: true, g: new THREE.Group(), u: PL.u, y: 0.85, z: PL.z, on: () => isActive('core10') && bricks() >= 3 && core.scene < 0, get() { core.scene = 0; core.az = 0; Club.frozen = 7.4; if (hold.p) dropHeld(); const a = lp.x - X > PL.u ? 1 : -1; camShot([X + PL.u + a * 4.2, 1.9, PL.z - 3.4], [X + PL.u + a * 5.2, 3.6, PL.z - 5.4], [X + PL.u, 1.9, PL.z], 6.4, 0.8); sfx('force'); cheer('PULLLLL!', 2.4); } });
+  inside((dt, t) => {
+    hurt = Math.max(0, hurt - dt); const on = isActive('core10'), done = missionDone.has('core10') && core.scene < 0, ch = currentChapter(); plug.visible = !done && core.scene < 5; hole.visible = hs.visible = done || core.scene > 4; plugBody.collisionResponse = !done && core.scene < 0; stand.visible = ch >= 7; if (ch < 9) { plug.visible = false; stand.visible = false; plugBody.collisionResponse = false; }
+    pyl.forEach((s) => { s.g.visible = s.on(); }); shield.visible = on && !towersDown(); shield.material.opacity = 0.16 + Math.sin(t * 3) * 0.05;
+    const loose = on ? bricks() : 0; if (core.scene < 0) { plug.position.set(PL.u, loose * 0.05, PL.z); plug.rotation.z = Math.sin(t * (3 + loose * 5)) * 0.012 * (1 + loose * 2.5) + (hurt > 0 ? Math.sin(t * 40) * 0.04 : 0); if (!paused && on && dist(PL.u, PL.z) < 6) { core.hum = (core.hum || 0) - dt; if (core.hum < 0) { core.hum = 1.4; tone(70, 74, 1.2, 'sawtooth', 0.025); } } return; }
+    const was = core.scene; core.scene += dt; const cross = (s) => was < s && core.scene >= s, k = core.scene;
+    if (k < 2.2) { plug.position.y = 0.15 + k * 0.12; plug.rotation.z = Math.sin(t * 40) * 0.05; if (Math.random() < 0.4) sparkBurst(v3(PL.u, 0.3, PL.z)); shakeAmp = 0.012; shakeT = 0.2; } else { plug.position.y = 0.42 + (k - 2.2) * (k - 2.2) * 3.2; plug.rotation.z = (k - 2.2) * 2.6; }
+    if (cross(0.3)) tone(90, 420, 2, 'sawtooth', 0.09); if (cross(2.2)) { sfx('crash'); sfx('timber'); sfx('launch'); noise(1.6, 0.2); shakeAmp = 0.06; shakeT = 1; cheer('POP! THE PLUG IS OUT!', 4); for (let i = 0; i < 6; i++) burst(v3(PL.u, 0.3 + i * 0.15, PL.z), 0xffd23f, 16, { size: 1.1, up: 4.4, spread: 4, life: 2.2, colorFn: (n) => [0xffd23f, 0x58d0ff, 0xff5a2c, 0xffffff][n % 4] }); }
+    if (cross(3)) for (let i = 0; i < 5; i++) setTimeout(() => { burst(v3(PL.u + (Math.random() - 0.5) * 4, 2 + Math.random() * 1.5, PL.z + 1 - Math.random() * 3), 0xffd23f, 22, { size: 0.8, up: 2, spread: 4, life: 1.8, colorFn: (n) => [0xff5a8a, 0x6fd36f, 0x58b8ff, 0xffd23f][(n + i) % 4] }); sfx('pop'); }, i * 420);
+    if (cross(3.6)) [523, 659, 784, 1047, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, f, 0.4, 'triangle', 0.1), i * 190));
+    if (cross(6.8)) { n10().push(6); credit('core10', Math.max(1, 7 - Q.core10)); renderHud(); } if (k > 7.6) core.scene = -1;
+  });
+  mission(10, 'core10', 7, 'PULL THE PLUG!', '🔌', 'Slash the 3 shield towers, throw 3 bricks at the plug, then PULL with FORCE', { reward: 40, finale: true, after: 'keys10', found: true, open() { core.scene = -1; }, marks(m) { pyl.forEach((s) => here(m, '⚡', () => (s.on() ? [s.u, 1.05, s.z] : null))); here(m, '🔌', () => (towersDown() && core.scene < 0 ? [PL.u, 2.2, PL.z] : null)); } });
+  Base.plug = { PL, core, pyl, list }; Base.duel = D7; Base.tooth = TH; Base.nest = NEST; Base.bike = BK; Base.steg = SG; Base.babies = babies;
+
+  onTick((dt) => { if (!Base.inside) return; const t = performance.now() / 1000; for (const f of ticks) f(dt, t); });
+
+  // ----- and upstairs, more toys -----
+  Base.toy('duel7', -0.35, 0, 1.6, (b) => { b.add(new THREE.SphereGeometry(1, 16, 8, 0, 6.283, 0, 1.57), 0x1c1e26, 0, 0.08, 0, { s: [0.12, 0.13, 0.13] }); b.add(new THREE.CylinderGeometry(0.12, 0.17, 0.09, 18, 1, true), 0x1c1e26, 0, 0.045, 0); b.add(tBox, 0x3a3e4a, 0, 0.09, 0.12, { s: [0.12, 0.03, 0.02] }); }, { ry: 0.6, line: 'A black plastic helmet. It whispers: hoooo... paaah...' });
+  Base.toy('tooth8', -3.6, 0, 1.5, (b) => { b.add(tBall, 0x7d8272, 0, 0.13, 0, { s: [0.09, 0.1, 0.17] }); b.add(tBall, 0xc7402c, 0, 0.24, -0.01, { s: [0.015, 0.1, 0.12] }); b.add(tBall, 0x7d8272, 0, 0.2, 0.18, { s: [0.055, 0.05, 0.1] }); b.add(tCone, 0x7d8272, 0, 0.12, -0.22, { r: [-Math.PI / 2, 0, 0], s: [0.05, 0.2, 0.05] }); for (const s of [-1, 1]) { b.add(tBox, 0x565b4e, s * 0.06, 0.04, 0, { s: [0.05, 0.08, 0.08] }); b.add(tDot, 0xffffff, s * 0.04, 0.23, 0.2, { s: [0.014, 0.014, 0.014] }); } b.add(tBox, 0xffffff, 0.08, 0.02, 0.3, { s: [0.02, 0.02, 0.16] }); b.add(tBox, 0x58b8ff, 0.08, 0.035, 0.36, { s: [0.022, 0.03, 0.05] }); }, { ry: 1.2, line: 'A toy spinosaurus, with his own toothbrush!' });
+  Base.toy('escape9', -1.9, 0, 0.75, (b) => { b.add(new THREE.SphereGeometry(1, 16, 8, 0, 6.283, 0, 1.57), 0xf4f6f8, 0, 0.02, 0, { s: [0.12, 0.13, 0.13] }); b.add(tBox, 0xd6342c, 0, 0.13, 0, { s: [0.04, 0.05, 0.18] }); b.add(tBall, 0xf0a030, 0, 0.08, 0.1, { s: [0.085, 0.03, 0.03] }); }, { ry: 0.3, line: 'A rebel pilot helmet. There is cat hair in it.' });
+  Base.toy('core10', -2.9, 0, 0.75, (b, g) => { b.add(bCyl(0.09, 0.1, 0.05, 16), 0xf4f5f7, 0, 0.025, 0); g.add(tBall, 0xffe08a, 0, 0.1, 0, { s: [0.09, 0.075, 0.11] }); g.add(tBall, 0xfff2c0, 0, 0.12, 0.12, { s: [0.04, 0.04, 0.04] }); for (const s of [-1, 1]) b.add(tDot, 0x14100c, s * 0.02, 0.13, 0.155, { s: [0.007, 0.009, 0.006] }); }, { glow: true, line: 'A tortoise night light. Vader has the same one!' });
 }
 // ---------- world batching, floor hiding, clouds, adaptive quality ----------
 // Static meshes (userData.static, plus camFade furniture) that share a look are drawn as one.
@@ -11805,7 +12133,7 @@ try { window.dispatchEvent(new Event('lina-game-booted')); } catch (e) {}
 const gateBoot = document.getElementById('playerGate');
 if (gateBoot) gateBoot.classList.remove('loading');
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
-window.__game = { camShot, currentAdam: adam, Base, Force, face(v) { yaw = v; camAz = v + Math.PI; }, get T() { return clock.elapsedTime; }, tuckIn: () => tuckIn(), grab: () => interactOrThrow(), get hold() { return hold.p; }, get groundT() { return groundT; },  set questIdle(v) { questIdle = v; }, renderer, scene, toast, save, tickers, CHAPTERS, MISSIONS, say, get chapter() { return currentChapter(); }, set yaw(v) { yaw = v; }, get paused() { return paused; }, storyNext, warp, finishMission, get cam() { return { az: camAz, el: camEl, d: camD }; },  shellCanvas, HOME, LENA_START, PIZZA, droid, lettuces, interactables, TREX, hold, grabOrThrow, interactOrThrow, setView, cycleView, get camAz() { return camAz; }, get overview() { return overview; }, camera, lenaBody, adam, props, Q, S, A, tuckIn, toggleView, get active() { return active; }, isActive, credit, bugs, HUNT, missionDone, balloons, paintings, BOX, disco, get yaw() { return yaw; }, get hearts() { return hearts; }, set hearts(v) { hearts = Math.max(0, Math.min(maxHearts, Math.round(+v || 0))); save.hearts = hearts; }, get maxHearts() { return maxHearts; }, get shellFuel() { return shellFuel; }, set shellFuel(v) { shellFuel = Math.max(0, Math.min(100, +v || 0)); shellFuelSaved = shellFuel; save.shellFuel = shellFuel; }, boost, keys, input, world, shards };
+window.__game = { camShot, applyHat, currentAdam: adam, Base, Force, face(v) { yaw = v; camAz = v + Math.PI; }, get T() { return clock.elapsedTime; }, tuckIn: () => tuckIn(), grab: () => interactOrThrow(), get hold() { return hold.p; }, get groundT() { return groundT; },  set questIdle(v) { questIdle = v; }, renderer, scene, toast, save, tickers, CHAPTERS, MISSIONS, say, get chapter() { return currentChapter(); }, set yaw(v) { yaw = v; }, get paused() { return paused; }, storyNext, warp, finishMission, get cam() { return { az: camAz, el: camEl, d: camD }; },  shellCanvas, HOME, LENA_START, PIZZA, droid, lettuces, interactables, TREX, hold, grabOrThrow, interactOrThrow, setView, cycleView, get camAz() { return camAz; }, get overview() { return overview; }, camera, lenaBody, adam, props, Q, S, A, tuckIn, toggleView, get active() { return active; }, isActive, credit, bugs, HUNT, missionDone, balloons, paintings, BOX, disco, get yaw() { return yaw; }, get hearts() { return hearts; }, set hearts(v) { hearts = Math.max(0, Math.min(maxHearts, Math.round(+v || 0))); save.hearts = hearts; }, get maxHearts() { return maxHearts; }, get shellFuel() { return shellFuel; }, set shellFuel(v) { shellFuel = Math.max(0, Math.min(100, +v || 0)); shellFuelSaved = shellFuel; save.shellFuel = shellFuel; }, boost, keys, input, world, shards };
 </script>
 </body>
 </html>
