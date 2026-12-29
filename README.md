@@ -13,6 +13,7 @@ Six chapters, each with a new place, new missions, a short opening and ending, a
 3. **The Garden Gang.** Tony and Joey the cats, the pond, the trampoline, a dino dig and the tree house.
 4. **Up the Big Stairs.** Upstairs opens.
 5. **The Secret Under the Garden.** Digging, an RC car, and what everyone was hiding.
+6. **The Rumble Below.** The basement opens, and a toy Empire has taken Beep.
 
 After the story: a clubhouse to decorate, 30 hidden golden stars, Chaos Rush score runs with medals, and a trophy shelf.
 
