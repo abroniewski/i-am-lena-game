@@ -6,7 +6,7 @@ You are Lina, a very small tortoise in a very big cartoon house. Her best friend
 
 ## The story
 
-Five chapters, each with a new place, new missions, a short opening and ending, and a hat to win. Three missions are open at a time. When all but one are done, the chapter's big finale opens.
+Six chapters, each with a new place, new missions, a short opening and ending, and a hat to win. Three missions are open at a time. When all but one are done, the chapter's big finale opens.
 
 1. **Where is Strawberry?** Living room and playroom.
 2. **Something Smells Yummy.** Kitchen and office, and Oskar's Pizza.
@@ -21,6 +21,7 @@ After the story: a clubhouse to decorate, 30 hidden golden stars, Chaos Rush sco
 - Left thumb: walk (the stick appears where you touch). Right side: JUMP, GRAB/THROW and SHELL. Drag the world to look around. Keyboard: WASD or arrows, space for shell.
 - Knock things over and smash them. Bonk Uncle Adam (cartoon slapstick: he spins and lands dizzy) and he turns red and chases Lina. Getting caught costs a heart. In her shell he cannot touch her.
 - Lettuce heals hearts, squash fills shell energy, strawberries make her fast, apples make her jump higher. Leaf coins buy shells and patterns in the shop.
+- Chapter 6 opens the basement: a toy brick world with a train, a fort and dinosaurs. Down there SHELL becomes SABER and GRAB becomes FORCE (pull, then throw). Force sparks from side quests level the powers up in Menu, Force powers.
 - Menu: Storybook (chapters and missions), Shop, camera view, Music, Sound, Trophies, and Tell us.
 - Progress is saved on this device. Saves from before the story existed keep their coins and finished missions.
 
