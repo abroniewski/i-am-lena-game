@@ -13,7 +13,7 @@ Six chapters, each with a new place, new missions, a short opening and ending, a
 3. **The Garden Gang.** Tony and Joey the cats, the pond, the trampoline, a dino dig and the tree house.
 4. **Up the Big Stairs.** Upstairs opens.
 5. **The Secret Under the Garden.** Digging, an RC car, and what everyone was hiding.
-6. **The Rumble Below.** The basement opens, and a toy Empire has taken Beep.
+6. **The Rumble Below.** The lights go out, the sparks lead to the basement, and a toy Empire has taken Beep.
 
 After the story: a clubhouse to decorate, 30 hidden golden stars, Chaos Rush score runs with medals, and a trophy shelf.
 
@@ -22,7 +22,7 @@ After the story: a clubhouse to decorate, 30 hidden golden stars, Chaos Rush sco
 - Left thumb: walk (the stick appears where you touch). Right side: JUMP, GRAB/THROW and SHELL. Drag the world to look around. Keyboard: WASD or arrows, space for shell.
 - Knock things over and smash them. Bonk Uncle Adam (cartoon slapstick: he spins and lands dizzy) and he turns red and chases Lina. Getting caught costs a heart. In her shell he cannot touch her.
 - Lettuce heals hearts, squash fills shell energy, strawberries make her fast, apples make her jump higher. Leaf coins buy shells and patterns in the shop.
-- Chapter 6 opens the basement: a toy brick world with a train, a fort and dinosaurs. Down there SHELL becomes SABER and GRAB becomes FORCE (pull, then throw). Force sparks from side quests level the powers up in Menu, Force powers.
+- Chapter 6 opens the basement. Halfway down the stairs the house turns into a huge imagined world: marching patrols, giant walkers, dinosaurs, a train and a five-room dinosaur RV to walk around in, and a starfighter to fly. Finished missions show up as figures downstairs and as toys in the playroom. Down there SHELL becomes SABER and GRAB becomes FORCE (pull, then throw). Force sparks from side quests level the powers up in Menu, Force powers.
 - Menu: Storybook (chapters and missions), Shop, camera view, Music, Sound, Trophies, and Tell us.
 - Progress is saved on this device. Saves from before the story existed keep their coins and finished missions.
 
