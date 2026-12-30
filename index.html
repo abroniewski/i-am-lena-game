@@ -1840,7 +1840,7 @@ const props = []; // { mesh, body, kind, alive }
 const pendingBreaks = new Set();
 // progress (coins, skins, mid-mission) is saved on this device so the kids keep what they bought / collected
 // "Jedi Adam" is a tester's name: it plays from chapter 6, and "Jedi Adam 8" from chapter 8. Each has a save of its own.
-const testChapter = (name) => { const m = /^\s*jedi\s+adam(?:\s+(6|7|8|9|10))?\s*$/i.exec(name || ''); return m ? +(m[1] || 6) : 0; };
+const testChapter = (name) => { const m = /^\s*jedi\s*adam(?:\s*(6|7|8|9|10))?\s*$/i.exec(name || ''); return m ? +(m[1] || 6) : 0; };
 const saveKeyFor = (name) => { const n = testChapter(name); return 'i-am-lena-save' + (n ? '-jedi-' + n : ''); };
 const TEST_CHAPTER = testChapter(LinaAnalytics.readStoredName()), SAVE_KEY = saveKeyFor(LinaAnalytics.readStoredName());
 let save = { coins: 0, owned: ['brown'], skin: 'brown', done: [], patterns: ['greek', 'hex', 'none'], pattern: 'greek', progress: {}, pizzaGot: [], paintingsGot: [], balloonsPopped: [] };
@@ -3907,7 +3907,7 @@ document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.prev
 addEventListener('blur', () => { keys.clear(); resetStick(); lookId = null; });
 const keys = new Set();
 addEventListener('keydown', (e) => {
-  if (e.target && e.target.tagName === 'TEXTAREA') return;   // typing a note, not playing
+  if (e.target && /^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;   // typing a name or a note, not playing
   const k = e.key.toLowerCase(); keys.add(k);
   if (k.startsWith('arrow')) e.preventDefault();
   if (k === ' ') { e.preventDefault(); jumpReq = true; }
