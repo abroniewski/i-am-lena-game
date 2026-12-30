@@ -8283,7 +8283,7 @@ window.__garden = gardenPlay;
     if (upstairsLock.open) stepUp();
     twinkle.visible = upstairsLock.open && p.y < 2.3; if (twinkle.visible) twinkle.material.opacity = 0.65 + Math.sin(t * 4) * 0.35;
     mood(dt);
-    const show = overview ? p.y > 2.0 : p.y > 1.0 || (p.x < 3.8 && p.z > 3.5 && upstairsLock.open);
+    const show = overview ? p.y > Y - 0.1 : p.y > 1.0 || (p.x < 3.8 && p.z > 3.5 && upstairsLock.open);
     upDecor.visible = play.visible = show;
     drifting.visible = show && lampOn; headSock.visible = headT > 0;
     if (!show) { hehe.visible = false; return; }
@@ -11602,7 +11602,7 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
   function floors() {
     const lp = lenaBody.position, x = lp.x, z = lp.z;
     const inside = inHouse(x, z) && !inAway(x);
-    const upstairs = inside && lp.y > 2.0;
+    const upstairs = inside && lp.y > UPSTAIRS_Y - 0.1;   // a jump under the ceiling reaches 2.2 and is still downstairs
     const nearVoid = inside && x > -0.2 && x < 3.8 && z > 4.2;   // entry and stairs: both floors in view
     // from above, only the floor she is on: the storey over her head would cover it
     const showUp = upstairs || (!overview && (lp.y > 1.45 || !inside || nearVoid));
@@ -11843,8 +11843,11 @@ const shakeOff = new THREE.Vector3();
 // standing on something tall lifts the camera into the floor between the storeys: hold it under the ceiling, or lift it clear
 function underSlab(x, z, pad) { for (const s of SLABS) if (x > s[0] - pad && x < s[1] + pad && z > s[2] - pad && z < s[3] + pad) return true; return false; }
 function keepOutOfSlab(x, y, z) {
-  if (y < UPSTAIRS_CEILING - 0.1 || !underSlab(x, z, 0.08)) return y;
-  const above = camFocusY > UPSTAIRS_Y - 0.25 || (!underSlab(camFocusX, camFocusZ, 0) && y > UPSTAIRS_Y - 0.09);
+  if (y < UPSTAIRS_CEILING - 0.1) return y;
+  const under = underSlab(camFocusX, camFocusZ, 0), below = camFocusY < UPSTAIRS_Y - 0.15;
+  if (under && below) return UPSTAIRS_CEILING - 0.1;   // she is under the ceiling, so the camera is too
+  if (!underSlab(x, z, 0.08)) return y;
+  const above = !below || y > UPSTAIRS_Y - 0.09;
   return above ? Math.max(y, UPSTAIRS_Y + 0.1) : UPSTAIRS_CEILING - 0.1;
 }
 let camFocusX = 0, camFocusY = 0, camFocusZ = 0, camDist = 1, camHigh = 0.4, camRoll = 0;
@@ -12129,8 +12132,9 @@ function frame() {
   if (firstPerson) {
     camTight = 0;
     const fx = Math.sin(yaw), fz = Math.cos(yaw);
-    camera.position.set(lp2.x + fx * 0.1, lp2.y + 0.1, lp2.z + fz * 0.1);
-    camera.lookAt(lp2.x + fx * 3, lp2.y + 0.08 + Math.tan(fpPitch) * 3, lp2.z + fz * 3);
+    const eye = lp2.y < UPSTAIRS_Y - 0.1 && underSlab(lp2.x, lp2.z, 0) ? Math.min(lp2.y + 0.1, UPSTAIRS_CEILING - 0.05) : lp2.y + 0.1;
+    camera.position.set(lp2.x + fx * 0.1, eye, lp2.z + fz * 0.1);
+    camera.lookAt(lp2.x + fx * 3, eye - 0.02 + Math.tan(fpPitch) * 3, lp2.z + fz * 3);
   } else if (overview) {
     camTight = 0;
     const room = roomBox(lp2.x, lp2.z);
