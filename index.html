@@ -8283,7 +8283,7 @@ window.__garden = gardenPlay;
     if (upstairsLock.open) stepUp();
     twinkle.visible = upstairsLock.open && p.y < 2.3; if (twinkle.visible) twinkle.material.opacity = 0.65 + Math.sin(t * 4) * 0.35;
     mood(dt);
-    const show = p.y > 1.0 || (p.x < 3.8 && p.z > 3.5 && upstairsLock.open);
+    const show = overview ? p.y > 2.0 : p.y > 1.0 || (p.x < 3.8 && p.z > 3.5 && upstairsLock.open);
     upDecor.visible = play.visible = show;
     drifting.visible = show && lampOn; headSock.visible = headT > 0;
     if (!show) { hehe.visible = false; return; }
@@ -11604,7 +11604,8 @@ html.phone #forcePanel h2{font-size:23px}html.phone #forcePanel h3{font-size:17p
     const inside = inHouse(x, z) && !inAway(x);
     const upstairs = inside && lp.y > 2.0;
     const nearVoid = inside && x > -0.2 && x < 3.8 && z > 4.2;   // entry and stairs: both floors in view
-    const showUp = upstairs || lp.y > 1.45 || (!overview && (!inside || nearVoid));
+    // from above, only the floor she is on: the storey over her head would cover it
+    const showUp = upstairs || (!overview && (lp.y > 1.45 || !inside || nearVoid));
     if (showUp) camera.layers.enable(L_UP); else camera.layers.disable(L_UP);
     if (upstairs && !(x > -0.2 && x < 3.8 && z > 2.8)) camera.layers.disable(L_GROUND); else camera.layers.enable(L_GROUND);
     for (const o of scene.children) {
